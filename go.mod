@@ -1,6 +1,6 @@
-module github.com/blockfrost/blockfrost-go
+module github.com/blinklabs-io/blockfrost-go
 
-go 1.21
+go 1.26
 
 require github.com/hashicorp/go-retryablehttp v0.7.7
 

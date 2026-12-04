@@ -8,7 +8,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/blockfrost/blockfrost-go"
+	"github.com/blinklabs-io/blockfrost-go"
 )
 
 func TestDreps(t *testing.T) {

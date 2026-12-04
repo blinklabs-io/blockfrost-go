@@ -4,7 +4,7 @@ import (
 	"context"
 	"log"
 
-	"github.com/blockfrost/blockfrost-go"
+	"github.com/blinklabs-io/blockfrost-go"
 )
 
 func main() {
