@@ -9,6 +9,7 @@ import (
 )
 
 func TestResourcePoolsIntegration(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -25,6 +26,7 @@ func TestResourcePoolsIntegration(t *testing.T) {
 
 func TestResourcePoolsExtendedIntegration(t *testing.T) {
 	t.Parallel()
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -42,6 +44,7 @@ func TestResourcePoolsExtendedIntegration(t *testing.T) {
 func TestResourcePoolsRetiredIntegration(t *testing.T) {
 	t.Parallel()
 
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -58,6 +61,7 @@ func TestResourcePoolsRetiredIntegration(t *testing.T) {
 
 func TestResourcePoolsRetiringIntegration(t *testing.T) {
 	t.Parallel()
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -79,6 +83,7 @@ func TestResourcePoolSpecificIntegration(t *testing.T) {
 	t.Parallel()
 	inputPoolID := "pool1pu5jlj4q9w9jlxeu370a3c9myx47md5j5m2str0naunn2q3lkdy"
 
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -95,6 +100,7 @@ func TestResourcePoolSpecificIntegration(t *testing.T) {
 func TestResourcePoolHistoryIntegration(t *testing.T) {
 	t.Parallel()
 	inputPoolID := "pool1pu5jlj4q9w9jlxeu370a3c9myx47md5j5m2str0naunn2q3lkdy"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -112,6 +118,7 @@ func TestResourcePoolHistoryIntegration(t *testing.T) {
 func TestResourcePoolMetadataIntegration(t *testing.T) {
 	t.Parallel()
 	inputPoolID := "pool1pu5jlj4q9w9jlxeu370a3c9myx47md5j5m2str0naunn2q3lkdy"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -128,6 +135,7 @@ func TestResourcePoolRelaysIntegration(t *testing.T) {
 	t.Parallel()
 
 	inputPoolID := "pool1pu5jlj4q9w9jlxeu370a3c9myx47md5j5m2str0naunn2q3lkdy"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -143,6 +151,7 @@ func TestResourcePoolRelaysIntegration(t *testing.T) {
 func TestResourcePoolDelegatorsIntegration(t *testing.T) {
 	t.Parallel()
 	inputPoolID := "pool1pu5jlj4q9w9jlxeu370a3c9myx47md5j5m2str0naunn2q3lkdy"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -160,6 +169,7 @@ func TestResourcePoolDelegatorsIntegration(t *testing.T) {
 func TestResourcePoolBlocksIntegration(t *testing.T) {
 	t.Parallel()
 	inputPoolID := "pool1pu5jlj4q9w9jlxeu370a3c9myx47md5j5m2str0naunn2q3lkdy"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -177,6 +187,7 @@ func TestResourcePoolBlocksIntegration(t *testing.T) {
 func TestResourcePoolUpdateIntegration(t *testing.T) {
 	t.Parallel()
 	inputPoolID := "pool1pu5jlj4q9w9jlxeu370a3c9myx47md5j5m2str0naunn2q3lkdy"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)

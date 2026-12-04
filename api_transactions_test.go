@@ -116,6 +116,7 @@ func TestTransactionMetadataCborUnmarshal(t *testing.T) {
 
 func TestTransactionIntegration(t *testing.T) {
 	hash := "6e5f825c82c1c6d6b77f2a14092f3b78c8f1b66db6f4cf8caec1555b6f967b3b"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	got, err := api.Transaction(context.TODO(), hash)
@@ -129,6 +130,7 @@ func TestTransactionIntegration(t *testing.T) {
 
 func TestTransactionCBORIntegration(t *testing.T) {
 	hash := "6e5f825c82c1c6d6b77f2a14092f3b78c8f1b66db6f4cf8caec1555b6f967b3b"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	got, err := api.TransactionCBOR(context.TODO(), hash)
@@ -142,6 +144,7 @@ func TestTransactionCBORIntegration(t *testing.T) {
 
 func TestTransactionUTXOs(t *testing.T) {
 	hash := "6d619f41ba2e11b78c0d5647fb71ee5df05622fda1748a9124446226e54e6b50"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	got, err := api.TransactionUTXOs(context.TODO(), hash)
@@ -155,6 +158,7 @@ func TestTransactionUTXOs(t *testing.T) {
 
 func TestTransactionStakeAddressCertsIntegration(t *testing.T) {
 	hash := "6e5f825c82c1c6d6b77f2a14092f3b78c8f1b66db6f4cf8caec1555b6f967b3b"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 	got, err := api.TransactionStakeAddressCerts(context.TODO(), hash)
 	if err != nil {
@@ -167,6 +171,7 @@ func TestTransactionStakeAddressCertsIntegration(t *testing.T) {
 
 func TestTransactionWithdrawlsIntegration(t *testing.T) {
 	hash := "6d619f41ba2e11b78c0d5647fb71ee5df05622fda1748a9124446226e54e6b50"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	got, err := api.TransactionWithdrawals(context.TODO(), hash)
@@ -180,6 +185,7 @@ func TestTransactionWithdrawlsIntegration(t *testing.T) {
 
 func TestTransactionMIRsIntegration(t *testing.T) {
 	hash := "6d619f41ba2e11b78c0d5647fb71ee5df05622fda1748a9124446226e54e6b50"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	got, err := api.TransactionMIRs(context.TODO(), hash)
@@ -193,6 +199,7 @@ func TestTransactionMIRsIntegration(t *testing.T) {
 
 func TestTransactionMetadata(t *testing.T) {
 	hash := "6d619f41ba2e11b78c0d5647fb71ee5df05622fda1748a9124446226e54e6b50"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	got, err := api.TransactionMetadata(context.TODO(), hash)
@@ -206,6 +213,7 @@ func TestTransactionMetadata(t *testing.T) {
 
 func TestTransactionMetadataInCBORsIntegration(t *testing.T) {
 	hash := "6d619f41ba2e11b78c0d5647fb71ee5df05622fda1748a9124446226e54e6b50"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	got, err := api.TransactionMetadataInCBORs(context.TODO(), hash)
@@ -219,6 +227,7 @@ func TestTransactionMetadataInCBORsIntegration(t *testing.T) {
 
 func TestTransactionRedeemersIntegration(t *testing.T) {
 	hash := "6d619f41ba2e11b78c0d5647fb71ee5df05622fda1748a9124446226e54e6b50"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 	got, err := api.TransactionRedeemers(context.TODO(), hash)
 	if err != nil {
@@ -231,6 +240,7 @@ func TestTransactionRedeemersIntegration(t *testing.T) {
 
 func TestTransactionRequiredSignersIntegration(t *testing.T) {
 	hash := "b024ad35c6309a71a8e613d8bfea2a8185d81eda379ca9128877adefcde1c515"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 	got, err := api.TransactionRequiredSigners(context.TODO(), hash)
 	if err != nil {
@@ -243,6 +253,7 @@ func TestTransactionRequiredSignersIntegration(t *testing.T) {
 
 func TestTransactionDelegationCertsIntegration(t *testing.T) {
 	hash := "6d619f41ba2e11b78c0d5647fb71ee5df05622fda1748a9124446226e54e6b50"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 	got, err := api.TransactionDelegationCerts(context.TODO(), hash)
 	if err != nil {
@@ -256,6 +267,7 @@ func TestTransactionDelegationCertsIntegration(t *testing.T) {
 func TestTransactionPoolUpdatesIntegration(t *testing.T) {
 	// Tx with pool update certs from blockfrost-tests fixtures
 	hash := "28bd5e8c342ab89d6642e446cb299058ea36256af1718e4af9326898ce4192d7"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	got, err := api.TransactionPoolUpdates(context.TODO(), hash)
@@ -270,6 +282,7 @@ func TestTransactionPoolUpdatesIntegration(t *testing.T) {
 func TestTransactionPoolUpdateCertsIntegration(t *testing.T) {
 	// Tx with pool update certs from blockfrost-tests fixtures
 	hash := "28bd5e8c342ab89d6642e446cb299058ea36256af1718e4af9326898ce4192d7"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	got, err := api.TransactionPoolUpdateCerts(context.TODO(), hash)
@@ -284,6 +297,7 @@ func TestTransactionPoolUpdateCertsIntegration(t *testing.T) {
 func TestTransactionPoolRetirementsIntegration(t *testing.T) {
 	// Tx with pool retirement cert from blockfrost-tests fixtures
 	hash := "33770d42c7bc8a9a0bc9830ffb97941574dc61dc534796dd8614b99b6aadace4"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 	got, err := api.TransactionPoolRetirementCerts(context.TODO(), hash)
 	if err != nil {
@@ -295,6 +309,7 @@ func TestTransactionPoolRetirementsIntegration(t *testing.T) {
 }
 
 func TestTransactionEvaluateIntegration(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 	got, err := api.TransactionEvaluate(context.TODO(), tx_cbor)
 	if err != nil {
@@ -326,6 +341,7 @@ func TestTransactionEvaluateUTXOsIntegration(t *testing.T) {
 		},
 	}
 
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 	got, err := api.TransactionEvaluateUTXOs(context.TODO(), tx_cbor_missing_utxo, additionalUtxoSet)
 	if err != nil {

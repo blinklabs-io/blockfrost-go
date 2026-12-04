@@ -11,6 +11,7 @@ import (
 )
 
 func TestResourceBlockLatest(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -24,6 +25,7 @@ func TestResourceBlockLatest(t *testing.T) {
 
 func TestResourceBlock(t *testing.T) {
 	hash := "b2466aac25c5d620fd99ae6e0faa72bec3acb9aeb29961363f464dab51b5ac05"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -37,6 +39,7 @@ func TestResourceBlock(t *testing.T) {
 
 func TestResourceBlockBySlot(t *testing.T) {
 	slot := 30895909
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -50,6 +53,7 @@ func TestResourceBlockBySlot(t *testing.T) {
 
 func TestResourceBlockBySlotAndEpoch(t *testing.T) {
 	slot := 106397
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -62,6 +66,7 @@ func TestResourceBlockBySlotAndEpoch(t *testing.T) {
 }
 
 func TestBlockLatestTransactionsIntegration(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -75,6 +80,7 @@ func TestBlockLatestTransactionsIntegration(t *testing.T) {
 
 func TestBlockTransactions(t *testing.T) {
 	block := "4873401"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -88,6 +94,7 @@ func TestBlockTransactions(t *testing.T) {
 
 func TestBlockNextIntegration(t *testing.T) {
 	hash := "5ea1ba291e8eef538635a53e59fddba7810d1679631cc3aed7c8e6c4091a516a"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -101,6 +108,7 @@ func TestBlockNextIntegration(t *testing.T) {
 
 func TestBlockPreviousIntegration(t *testing.T) {
 	hash := "5ea1ba291e8eef538635a53e59fddba7810d1679631cc3aed7c8e6c4091a516a"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -114,6 +122,7 @@ func TestBlockPreviousIntegration(t *testing.T) {
 func TestBlockTransactionsAllIntegration(t *testing.T) {
 	// Shelley block with txs from blockfrost-tests fixtures
 	block := "7474d633ece405cec979714186a72b5a1221cebf356831dbe568aaa1f6c3b077"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -135,6 +144,7 @@ func TestBlockTransactionsAllIntegration(t *testing.T) {
 }
 
 func TestBlockLatestTransactionsAllIntegration(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -150,6 +160,7 @@ func TestBlockLatestTransactionsAllIntegration(t *testing.T) {
 
 func TestBlocksAddressesIntegration(t *testing.T) {
 	hash := "5ea1ba291e8eef538635a53e59fddba7810d1679631cc3aed7c8e6c4091a516a"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)

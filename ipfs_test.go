@@ -69,6 +69,7 @@ func TestIPFSObjectUnmarshal(t *testing.T) {
 }
 
 func TestIPFSResourceAddIntegration(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_IPFS_PROJECT_ID")
 	ipfs := blockfrost.NewIPFSClient(blockfrost.IPFSClientOptions{})
 
 	fp_up := filepath.Join(testdata, "json", "ipfs", "ipfs_object.json")

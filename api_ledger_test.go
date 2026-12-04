@@ -28,6 +28,7 @@ func TestGenesisUnmarshall(t *testing.T) {
 }
 
 func TestGenesisIntegration(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	got, err := api.Genesis(context.TODO())

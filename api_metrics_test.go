@@ -10,6 +10,7 @@ import (
 
 func TestResourceMetricsIntegration(t *testing.T) {
 	t.Parallel()
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -25,6 +26,7 @@ func TestResourceMetricsIntegration(t *testing.T) {
 
 func TestResourceMetricsEndpointsIntegration(t *testing.T) {
 	t.Parallel()
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)

@@ -62,6 +62,7 @@ func TestUnmarshalRedeemer(t *testing.T) {
 }
 
 func TestIntegrationResourceRedeemers(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	got, err := api.ScriptRedeemers(context.TODO(), "4f590a3d80ae0312bad0b64d540c3ff5080e77250e9dbf5011630016", blockfrost.APIQueryParams{})
@@ -76,6 +77,7 @@ func TestIntegrationResourceRedeemers(t *testing.T) {
 }
 
 func TestIntegrationResourceScripts(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	got, err := api.Scripts(context.TODO(), blockfrost.APIQueryParams{})
@@ -89,6 +91,7 @@ func TestIntegrationResourceScripts(t *testing.T) {
 }
 
 func TestIntegrationResourceScript(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	scripts, err := api.Scripts(context.TODO(), blockfrost.APIQueryParams{})
@@ -107,6 +110,7 @@ func TestIntegrationResourceScript(t *testing.T) {
 }
 
 func TestIntegrationResourceScriptJSON(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	// Timelock script from blockfrost-tests fixtures
@@ -121,6 +125,7 @@ func TestIntegrationResourceScriptJSON(t *testing.T) {
 }
 
 func TestIntegrationResourceScriptCBOR(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	// PlutusV1 script from blockfrost-tests fixtures
@@ -135,6 +140,7 @@ func TestIntegrationResourceScriptCBOR(t *testing.T) {
 }
 
 func TestIntegrationResourceScriptDatum(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	// Datum hash from blockfrost-tests fixtures
@@ -149,6 +155,7 @@ func TestIntegrationResourceScriptDatum(t *testing.T) {
 }
 
 func TestIntegrationResourceScriptDatumCBOR(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	// Datum hash from blockfrost-tests fixtures

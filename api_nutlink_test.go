@@ -44,6 +44,7 @@ func TestTickerRecordUnmarshal(t *testing.T) {
 }
 
 func TestNutlinkIntegration(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	addr := "addr1qygvjldfxxhp7q96w729c6gvq7hy6pfc937jqlvpms2833rah0c4wey5zfgnuar9eyf6q7pzjzv56c542q7zctpkz9wqay69js"
@@ -57,6 +58,7 @@ func TestNutlinkIntegration(t *testing.T) {
 }
 
 func TestTickersIntegration(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	addr := "addr1qygvjldfxxhp7q96w729c6gvq7hy6pfc937jqlvpms2833rah0c4wey5zfgnuar9eyf6q7pzjzv56c542q7zctpkz9wqay69js"
@@ -70,6 +72,7 @@ func TestTickersIntegration(t *testing.T) {
 }
 
 func TestTickerRecordsIntegration(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -84,6 +87,7 @@ func TestTickerRecordsIntegration(t *testing.T) {
 }
 
 func TestAddressTickerRecordsIntegration(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)

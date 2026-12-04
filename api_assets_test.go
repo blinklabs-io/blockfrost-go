@@ -43,6 +43,7 @@ func TestAssetUnmarshal(t *testing.T) {
 }
 
 func TestResourceAssetsIntegration(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	got, err := api.Assets(context.TODO(), blockfrost.APIQueryParams{})
@@ -56,6 +57,7 @@ func TestResourceAssetsIntegration(t *testing.T) {
 
 func TestResourceAssetIntegration(t *testing.T) {
 	asset := "3a9241cd79895e3a8d65261b40077d4437ce71e9d7c8c6c00e3f658e4669727374636f696e"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	got, err := api.Asset(context.TODO(), asset)
@@ -68,6 +70,7 @@ func TestResourceAssetIntegration(t *testing.T) {
 }
 func TestResourceAssetMetadataIntegration(t *testing.T) {
 	asset := "14696a4676909f4e3cb1f2e60e2e08e5abed70caf5c02699be97113943554259"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	got, err := api.Asset(context.TODO(), asset)
@@ -81,6 +84,7 @@ func TestResourceAssetMetadataIntegration(t *testing.T) {
 
 func TestResourceAssetHistoryIntegration(t *testing.T) {
 	asset := "3a9241cd79895e3a8d65261b40077d4437ce71e9d7c8c6c00e3f658e4669727374636f696e"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	got, err := api.AssetHistory(context.TODO(), asset, blockfrost.APIQueryParams{})
@@ -94,6 +98,7 @@ func TestResourceAssetHistoryIntegration(t *testing.T) {
 
 func TestResourceAssetTransactionIntegration(t *testing.T) {
 	asset := "3a9241cd79895e3a8d65261b40077d4437ce71e9d7c8c6c00e3f658e4669727374636f696e"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	got, err := api.AssetTransactions(context.TODO(), asset, blockfrost.APIQueryParams{})
@@ -107,6 +112,7 @@ func TestResourceAssetTransactionIntegration(t *testing.T) {
 
 func TestResourceAssetddressesIntegration(t *testing.T) {
 	asset := "3a9241cd79895e3a8d65261b40077d4437ce71e9d7c8c6c00e3f658e4669727374636f696e"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	got, err := api.AssetAddresses(context.TODO(), asset, blockfrost.APIQueryParams{})
@@ -120,6 +126,7 @@ func TestResourceAssetddressesIntegration(t *testing.T) {
 
 func TestResourceAssetsByPolicyIntegration(t *testing.T) {
 	policy := "3a9241cd79895e3a8d65261b40077d4437ce71e9d7c8c6c00e3f658e"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	got, err := api.AssetsByPolicy(context.TODO(), policy, blockfrost.APIQueryParams{})

@@ -29,6 +29,7 @@ func TestResourceAccountIntegration(t *testing.T) {
 	t.Parallel()
 
 	inputStakeAddr := "stake1ux3g2c9dx2nhhehyrezyxpkstartcqmu9hk63qgfkccw5rqttygt7"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -46,6 +47,7 @@ func TestResourceAccountIntegration(t *testing.T) {
 func TestResourceAccountRewardsHistoryIntegration(t *testing.T) {
 	t.Parallel()
 	inputStakeAddr := "stake1ux3g2c9dx2nhhehyrezyxpkstartcqmu9hk63qgfkccw5rqttygt7"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -67,6 +69,7 @@ func TestResourceAccountHistoryIntegration(t *testing.T) {
 	t.Parallel()
 
 	inputStakeAddr := "stake1ux3g2c9dx2nhhehyrezyxpkstartcqmu9hk63qgfkccw5rqttygt7"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -89,6 +92,7 @@ func TestResourceAccountDelegationHistoryIntregration(t *testing.T) {
 	t.Parallel()
 
 	inputStakeAddr := "stake1ux3g2c9dx2nhhehyrezyxpkstartcqmu9hk63qgfkccw5rqttygt7"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -109,6 +113,7 @@ func TestResourceAccountDelegationHistoryIntregration(t *testing.T) {
 func TestResourceAccountRegistrationHistoryIntegration(t *testing.T) {
 	t.Parallel()
 	inputStakeAddr := "stake1ux3g2c9dx2nhhehyrezyxpkstartcqmu9hk63qgfkccw5rqttygt7"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -129,6 +134,7 @@ func TestResourceAccountRegistrationHistoryIntegration(t *testing.T) {
 func TestResourceAccountWithdrawalHistoryIntegration(t *testing.T) {
 	t.Parallel()
 	inputStakeAddr := "stake1ux3g2c9dx2nhhehyrezyxpkstartcqmu9hk63qgfkccw5rqttygt7"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -149,6 +155,7 @@ func TestResourceAccountWithdrawalHistoryIntegration(t *testing.T) {
 func TestResourceAccountMIRHistoryIntegration(t *testing.T) {
 	t.Parallel()
 	inputStakeAddr := "stake1ux3g2c9dx2nhhehyrezyxpkstartcqmu9hk63qgfkccw5rqttygt7"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -169,6 +176,7 @@ func TestResourceAccountMIRHistoryIntegration(t *testing.T) {
 func TestResourceAccountAssociatedAddressesIntegration(t *testing.T) {
 	t.Parallel()
 	inputStakeAddr := "stake1ux3g2c9dx2nhhehyrezyxpkstartcqmu9hk63qgfkccw5rqttygt7"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -190,6 +198,7 @@ func TestResourceAccountAssociatedAssetsIntegration(t *testing.T) {
 	t.Parallel()
 
 	inputStakeAddr := "stake1u9ylzsgxaa6xctf4juup682ar3juj85n8tx3hthnljg47zctvm3rc"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -206,6 +215,7 @@ func TestResourceAccountAssociatedAssetsIntegration(t *testing.T) {
 func TestResourceAccountAddressTotalIntegration(t *testing.T) {
 	t.Parallel()
 	inputStakeAddr := "stake1ux3g2c9dx2nhhehyrezyxpkstartcqmu9hk63qgfkccw5rqttygt7"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -222,6 +232,7 @@ func TestResourceAccountAddressTotalIntegration(t *testing.T) {
 func TestResourceAccountTransactionsIntegration(t *testing.T) {
 	t.Parallel()
 	inputStakeAddr := "stake1ux3g2c9dx2nhhehyrezyxpkstartcqmu9hk63qgfkccw5rqttygt7"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)

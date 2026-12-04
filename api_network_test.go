@@ -33,6 +33,7 @@ func TestNetworkUnmarshal(t *testing.T) {
 func TestResourceNetworkIntegration(t *testing.T) {
 	nullGot := blockfrost.NetworkInfo{}
 
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -49,6 +50,7 @@ func TestResourceNetworkIntegration(t *testing.T) {
 }
 
 func TestResourceNetworkErasIntegration(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)

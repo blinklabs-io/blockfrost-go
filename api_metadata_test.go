@@ -11,6 +11,7 @@ import (
 func TestResourceMetadataTxLabels(t *testing.T) {
 	t.Parallel()
 
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -32,6 +33,7 @@ func TestResourceMetadataTxContentInJSON(t *testing.T) {
 	t.Parallel()
 
 	inputLabel := "1990"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -54,6 +56,7 @@ func TestResourceMetadataTxContentInCBOR(t *testing.T) {
 
 	inputLabel := "1990"
 
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
