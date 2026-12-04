@@ -44,6 +44,7 @@ type Pool struct {
 	Hex            string      `json:"hex"`
 	VrfKey         string      `json:"vrf_key"`
 	BlocksMinted   int         `json:"blocks_minted"`
+	BlocksEpoch    int         `json:"blocks_epoch"`
 	LiveStake      string      `json:"live_stake"`
 	LiveSize       float64     `json:"live_size"`
 	LiveSaturation float64     `json:"live_saturation"`

@@ -92,7 +92,7 @@ type EpochParameters struct {
 	MaxTxSize int `json:"max_tx_size"`
 
 	// The maximum Val size
-	MaxValSize *string `json:"max_val_size	"`
+	MaxValSize *string `json:"max_val_size"`
 
 	// The linear factor for the minimum fee calculation for given epoch
 	MinFeeA int `json:"min_fee_a"`
