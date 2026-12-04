@@ -38,7 +38,7 @@ type ScriptRedeemer struct {
 	// The index of the redeemer pointer in the transaction
 	TxIndex int `json:"tx_index"`
 
-	// Validation purpose. Enum: "spend" "mint" "cert" "reward"
+	// Validation purpose. Enum: "spend" "mint" "cert" "reward" "vote" "propose"
 	Purpose string `json:"purpose"`
 
 	// Datum hash

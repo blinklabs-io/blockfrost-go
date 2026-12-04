@@ -132,6 +132,10 @@ type ProposalVote struct {
 	Voter     string `json:"voter"`
 	VoterRole string `json:"voter_role"`
 	Vote      string `json:"vote"`
+	// Counted reports whether the vote counts toward the proposal's tally:
+	// only a voter's latest vote counts, and a DRep vote stops counting once
+	// the DRep deregisters while the proposal is live.
+	Counted bool `json:"counted"`
 }
 
 type ProposalMetadata struct {
