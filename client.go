@@ -76,6 +76,10 @@ type APIClient interface {
 	BlockLatestTransactionsAll(ctx context.Context) <-chan BlockTransactionResult
 	BlockTransactions(ctx context.Context, hashOrNumber string, query APIQueryParams) ([]Transaction, error)
 	BlockTransactionsAll(ctx context.Context, hashOrNumber string) <-chan BlockTransactionResult
+	BlockTransactionsCBOR(ctx context.Context, hashOrNumber string, query APIQueryParams) ([]BlockTransactionCBOR, error)
+	BlockTransactionsCBORAll(ctx context.Context, hashOrNumber string) <-chan BlockTransactionCBORResult
+	BlockLatestTransactionsCBOR(ctx context.Context, query APIQueryParams) ([]BlockTransactionCBOR, error)
+	BlockLatestTransactionsCBORAll(ctx context.Context) <-chan BlockTransactionCBORResult
 	BlocksNext(ctx context.Context, hashOrNumber string) ([]Block, error)
 	BlocksPrevious(ctx context.Context, hashOrNumber string) ([]Block, error)
 	BlockBySlot(ctx context.Context, slotNumber int) (Block, error)
@@ -107,6 +111,7 @@ type APIClient interface {
 	AddressUTXOsAll(ctx context.Context, address string) <-chan AddressUTXOResult
 	AddressUTXOsAsset(ctx context.Context, address, asset string, query APIQueryParams) ([]AddressUTXO, error)
 	AddressUTXOsAssetAll(ctx context.Context, address, asset string) <-chan AddressUTXOResult
+	XpubAddress(ctx context.Context, xpub string, role, index int) (XpubAddress, error)
 	Account(ctx context.Context, stakeAddress string) (Account, error)
 	AccountHistory(ctx context.Context, stakeAddress string, query APIQueryParams) ([]AccountHistory, error)
 	AccountHistoryAll(ctx context.Context, address string) <-chan AccountHistoryResult
@@ -127,6 +132,8 @@ type APIClient interface {
 	AccountAddressesTotal(ctx context.Context, stakeAddress string) (AccountAddressesTotal, error)
 	AccountTransactions(ctx context.Context, stakeAddress string, query APIQueryParams) ([]AccountTransaction, error)
 	AccountTransactionsAll(ctx context.Context, stakeAddress string) <-chan AccountTransactionResult
+	AccountUTXOs(ctx context.Context, stakeAddress string, query APIQueryParams) ([]AccountUTXO, error)
+	AccountUTXOsAll(ctx context.Context, stakeAddress string) <-chan AccountUTXOResult
 	Asset(ctx context.Context, asset string) (Asset, error)
 	Assets(ctx context.Context, query APIQueryParams) ([]AssetByPolicy, error)
 	AssetsAll(ctx context.Context) <-chan AssetByPolicyResult
@@ -138,6 +145,8 @@ type APIClient interface {
 	AssetAddressesAll(ctx context.Context, asset string) <-chan AssetAddressesAll
 	AssetsByPolicy(ctx context.Context, policyId string, query APIQueryParams) ([]AssetByPolicy, error)
 	AssetsByPolicyAll(ctx context.Context, policyId string) <-chan AssetByPolicyResult
+	AssetUTXOs(ctx context.Context, asset string, query APIQueryParams) ([]AssetUTXO, error)
+	AssetUTXOsAll(ctx context.Context, asset string) <-chan AssetUTXOResult
 	Genesis(ctx context.Context) (GenesisBlock, error)
 	Mempool(ctx context.Context, query APIQueryParams) ([]Mempool, error)
 	MempoolAll(ctx context.Context) <-chan MempoolResult
@@ -164,6 +173,8 @@ type APIClient interface {
 	ScriptsAll(ctx context.Context) <-chan ScriptAllResult
 	ScriptRedeemers(ctx context.Context, address string, query APIQueryParams) ([]ScriptRedeemer, error)
 	ScriptRedeemersAll(ctx context.Context, address string) <-chan ScriptRedeemerResult
+	ScriptUTXOs(ctx context.Context, scriptHash string, query APIQueryParams) ([]ScriptUTXO, error)
+	ScriptUTXOsAll(ctx context.Context, scriptHash string) <-chan ScriptUTXOResult
 	ScriptJSON(ctx context.Context, scriptHash string) (ScriptJSON, error)
 	ScriptCBOR(ctx context.Context, scriptHash string) (ScriptCBOR, error)
 	ScriptDatum(ctx context.Context, datumHash string) (ScriptDatum, error)
@@ -185,6 +196,8 @@ type APIClient interface {
 	PoolBlocksAll(ctx context.Context, poolId string) <-chan PoolBlocksResult
 	PoolUpdates(ctx context.Context, poolID string, query APIQueryParams) ([]PoolUpdate, error)
 	PoolUpdatesAll(ctx context.Context, poolId string) <-chan PoolUpdateResult
+	PoolVotes(ctx context.Context, poolID string, query APIQueryParams) ([]PoolVote, error)
+	PoolVotesAll(ctx context.Context, poolID string) <-chan PoolVoteResult
 	PoolsExtended(ctx context.Context, query APIQueryParams) ([]PoolExtended, error)
 	PoolsExtendedAll(ctx context.Context) <-chan PoolsExtendedResult
 	Committee(ctx context.Context) (Committee, error)

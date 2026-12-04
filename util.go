@@ -1,12 +1,14 @@
 package blockfrost
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"io/ioutil"
 	"net/http"
 	"net/url"
 	"strconv"
+	"sync"
 
 	"github.com/blockfrost/blockfrost-go/internal/version"
 )
@@ -140,4 +142,81 @@ func (ip *ipfsClient) handleRequest(req *http.Request) (res *http.Response, err 
 	}
 
 	return res, nil
+}
+
+// getJSON requests path below the server and decodes the response into out.
+func (c *apiClient) getJSON(ctx context.Context, path string, query url.Values, out any) error {
+	requestUrl, err := url.Parse(fmt.Sprintf("%s/%s", c.server, path))
+	if err != nil {
+		return err
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, requestUrl.String(), nil)
+	if err != nil {
+		return err
+	}
+	if query != nil {
+		req.URL.RawQuery = query.Encode()
+	}
+	res, err := c.handleRequest(req)
+	if err != nil {
+		return err
+	}
+	defer res.Body.Close()
+	return json.NewDecoder(res.Body).Decode(out)
+}
+
+// pageParams encodes the paging parameters of a list endpoint. from and to
+// are sent only to endpoints that accept them.
+func pageParams(query APIQueryParams, withRange bool) url.Values {
+	if !withRange {
+		query.From = ""
+		query.To = ""
+	}
+	return formatParams(url.Values{}, query)
+}
+
+// fetchAllPages pages through a list endpoint 100 items at a time on
+// c.routines workers, as the existing ...All methods do, and stops after the
+// first short page or error.
+func fetchAllPages[T, R any](
+	ctx context.Context,
+	routines int,
+	fetch func(context.Context, APIQueryParams) ([]T, error),
+	wrap func([]T, error) R,
+) <-chan R {
+	ch := make(chan R, routines)
+	jobs := make(chan methodOptions, routines)
+	quit := make(chan bool, 1)
+	wg := sync.WaitGroup{}
+	for i := 0; i < routines; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for j := range jobs {
+				items, err := fetch(j.ctx, j.query)
+				if len(items) != j.query.Count || err != nil {
+					select {
+					case quit <- true:
+					default:
+					}
+				}
+				ch <- wrap(items, err)
+			}
+		}()
+	}
+	go func() {
+		defer close(ch)
+		fetchNextPage := true
+		for i := 1; fetchNextPage; i++ {
+			select {
+			case <-quit:
+				fetchNextPage = false
+			default:
+				jobs <- methodOptions{ctx: ctx, query: APIQueryParams{Count: 100, Page: i}}
+			}
+		}
+		close(jobs)
+		wg.Wait()
+	}()
+	return ch
 }

@@ -1,0 +1,22 @@
+[
+    {
+        "address": "addr_test1qqptln5t5s0mastzc9rksn6wdqp9ynt67ahw0nhzukar5keu7yzv8ay6qvmlywtgvt7exaxt783dxuzv03qal7muda5surhhy9",
+        "tx_hash": "a2ce9869632a537ff73837e203de61ad4ca8b082d4e27401e9335e855cf95068",
+        "tx_index": 0,
+        "output_index": 0,
+        "amount": [
+            {
+                "unit": "lovelace",
+                "quantity": "1180940"
+            },
+            {
+                "unit": "56455542e52eb9b2a823a045d679ae063c09b2c8c4d9c376294315c0000de140426c6f636b66726f7374",
+                "quantity": "1"
+            }
+        ],
+        "block": "a47ab0168cbb1ad860b03fdb33b19ae572cf3e59020ff305c6434fdaf68863b3",
+        "data_hash": null,
+        "inline_datum": null,
+        "reference_script_hash": null
+    }
+]
