@@ -8,7 +8,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/blockfrost/blockfrost-go"
+	"github.com/blinklabs-io/blockfrost-go"
 )
 
 func TestDreps(t *testing.T) {
@@ -190,6 +190,7 @@ func TestDrepUpdateDepositUnmarshal(t *testing.T) {
 
 func TestResourceDrepsIntegration(t *testing.T) {
 	t.Parallel()
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -206,6 +207,7 @@ func TestResourceDrepsIntegration(t *testing.T) {
 
 func TestResourceDrepDetailsIntegration(t *testing.T) {
 	t.Parallel()
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -231,6 +233,7 @@ func TestResourceDrepDetailsIntegration(t *testing.T) {
 
 func TestResourceDrepMetadataIntegration(t *testing.T) {
 	t.Parallel()
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -256,6 +259,7 @@ func TestResourceDrepMetadataIntegration(t *testing.T) {
 
 func TestResourceDrepDelegatorsIntegration(t *testing.T) {
 	t.Parallel()
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -277,6 +281,7 @@ func TestResourceDrepDelegatorsIntegration(t *testing.T) {
 
 func TestResourceDrepUpdatesIntegration(t *testing.T) {
 	t.Parallel()
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -301,6 +306,7 @@ func TestResourceDrepUpdatesIntegration(t *testing.T) {
 
 func TestResourceDrepVotesIntegration(t *testing.T) {
 	t.Parallel()
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -322,6 +328,7 @@ func TestResourceDrepVotesIntegration(t *testing.T) {
 
 func TestResourceProposalsIntegration(t *testing.T) {
 	t.Parallel()
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -338,6 +345,7 @@ func TestResourceProposalsIntegration(t *testing.T) {
 
 func TestResourceProposalDetailsIntegration(t *testing.T) {
 	t.Parallel()
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -362,6 +370,7 @@ func TestResourceProposalDetailsIntegration(t *testing.T) {
 
 func TestResourceProposalVotesIntegration(t *testing.T) {
 	t.Parallel()
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -383,6 +392,7 @@ func TestResourceProposalVotesIntegration(t *testing.T) {
 
 func TestResourceProposalMetadataIntegration(t *testing.T) {
 	t.Parallel()
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -409,6 +419,7 @@ func TestResourceProposalMetadataIntegration(t *testing.T) {
 
 func TestResourceProposalByGovActionIDIntegration(t *testing.T) {
 	t.Parallel()
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -433,6 +444,7 @@ func TestResourceProposalByGovActionIDIntegration(t *testing.T) {
 
 func TestResourceProposalParametersByGovActionIDIntegration(t *testing.T) {
 	t.Parallel()
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -458,6 +470,7 @@ func TestResourceProposalParametersByGovActionIDIntegration(t *testing.T) {
 
 func TestResourceProposalMetadataByGovActionIDIntegration(t *testing.T) {
 	t.Parallel()
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -484,6 +497,7 @@ func TestResourceProposalMetadataByGovActionIDIntegration(t *testing.T) {
 
 func TestResourceProposalWithdrawalsByGovActionIDIntegration(t *testing.T) {
 	t.Parallel()
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -505,6 +519,7 @@ func TestResourceProposalWithdrawalsByGovActionIDIntegration(t *testing.T) {
 
 func TestResourceProposalVotesByGovActionIDIntegration(t *testing.T) {
 	t.Parallel()
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
