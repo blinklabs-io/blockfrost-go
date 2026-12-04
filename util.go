@@ -158,10 +158,13 @@ func (c *apiClient) getJSON(ctx context.Context, path string, query url.Values, 
 		req.URL.RawQuery = query.Encode()
 	}
 	res, err := c.handleRequest(req)
+	// handleRequest returns the response with its error on a non-200 status.
+	if res != nil {
+		defer res.Body.Close()
+	}
 	if err != nil {
 		return err
 	}
-	defer res.Body.Close()
 	return json.NewDecoder(res.Body).Decode(out)
 }
 
@@ -175,48 +178,50 @@ func pageParams(query APIQueryParams, withRange bool) url.Values {
 	return formatParams(url.Values{}, query)
 }
 
-// fetchAllPages pages through a list endpoint 100 items at a time on
-// c.routines workers, as the existing ...All methods do, and stops after the
-// first short page or error.
+// fetchAllPages pages through a list endpoint 100 items at a time. Each
+// round fetches the next routines pages concurrently, and no further round
+// starts once a page comes back short or fails, so a short listing costs at
+// most one round of requests. A cancelled ctx stops the workers sending.
 func fetchAllPages[T, R any](
 	ctx context.Context,
 	routines int,
 	fetch func(context.Context, APIQueryParams) ([]T, error),
 	wrap func([]T, error) R,
 ) <-chan R {
-	ch := make(chan R, routines)
-	jobs := make(chan methodOptions, routines)
-	quit := make(chan bool, 1)
-	wg := sync.WaitGroup{}
-	for i := 0; i < routines; i++ {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
-			for j := range jobs {
-				items, err := fetch(j.ctx, j.query)
-				if len(items) != j.query.Count || err != nil {
-					select {
-					case quit <- true:
-					default:
-					}
-				}
-				ch <- wrap(items, err)
-			}
-		}()
+	if routines < 1 {
+		routines = 1
 	}
+	ch := make(chan R, routines)
 	go func() {
 		defer close(ch)
-		fetchNextPage := true
-		for i := 1; fetchNextPage; i++ {
-			select {
-			case <-quit:
-				fetchNextPage = false
-			default:
-				jobs <- methodOptions{ctx: ctx, query: APIQueryParams{Count: 100, Page: i}}
+		for first := 1; ; first += routines {
+			var (
+				wg   sync.WaitGroup
+				mu   sync.Mutex
+				done bool
+			)
+			for page := first; page < first+routines; page++ {
+				wg.Add(1)
+				go func(page int) {
+					defer wg.Done()
+					query := APIQueryParams{Count: 100, Page: page}
+					items, err := fetch(ctx, query)
+					if len(items) != query.Count || err != nil {
+						mu.Lock()
+						done = true
+						mu.Unlock()
+					}
+					select {
+					case ch <- wrap(items, err):
+					case <-ctx.Done():
+					}
+				}(page)
+			}
+			wg.Wait()
+			if done || ctx.Err() != nil {
+				return
 			}
 		}
-		close(jobs)
-		wg.Wait()
 	}()
 	return ch
 }

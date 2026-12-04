@@ -448,7 +448,7 @@ func (c *apiClient) BlockLatestTransactionsAll(ctx context.Context) <-chan Block
 }
 
 // BlockTransactionCBOR is a transaction of a block with its CBOR
-// (/blocks/{hash_or_number}/txs/cbor).
+// (/blocks/latest/txs/cbor and /blocks/{hash_or_number}/txs/cbor).
 type BlockTransactionCBOR struct {
 	TxHash string `json:"tx_hash"`
 	CBOR   string `json:"cbor"`

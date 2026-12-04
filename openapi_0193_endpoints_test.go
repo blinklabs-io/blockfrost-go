@@ -3,10 +3,12 @@ package blockfrost_test
 import (
 	"context"
 	"fmt"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"strings"
+	"sync/atomic"
 	"testing"
 
 	"github.com/blockfrost/blockfrost-go"
@@ -132,29 +134,87 @@ func TestXpubAddress(t *testing.T) {
 	}
 }
 
-// The ...All methods page 100 items at a time and finish once a page comes
-// back short. Workers may already hold the next page, which is empty.
-func TestPoolVotesAllPagesUntilShortPage(t *testing.T) {
-	pages := map[string]int{"1": 100, "2": 7}
+// The new ...All pagers fetch MaxRoutines pages per round and start no
+// further round once a page comes back short.
+func TestPoolVotesAllStopsAfterTheShortRound(t *testing.T) {
+	for name, tc := range map[string]struct {
+		routines int
+		sizes    map[string]int
+		want     int
+		requests int
+	}{
+		"one worker":    {1, map[string]int{"1": 100, "2": 7}, 107, 2},
+		"three workers": {3, map[string]int{"1": 100, "2": 7}, 107, 3},
+		"short first":   {10, map[string]int{"1": 4}, 4, 10},
+	} {
+		t.Run(name, func(t *testing.T) {
+			var requests atomic.Int32
+			s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				requests.Add(1)
+				page := r.URL.Query().Get("page")
+				items := make([]string, tc.sizes[page])
+				for i := range items {
+					items[i] = fmt.Sprintf(`{"tx_hash":"%s-%d","cert_index":0,"vote":"yes"}`, page, i)
+				}
+				w.Header().Set("Content-Type", "application/json")
+				_, _ = w.Write([]byte("[" + strings.Join(items, ",") + "]"))
+			}))
+			defer s.Close()
+			api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{Server: s.URL, MaxRoutines: tc.routines})
+			total := 0
+			for res := range api.PoolVotesAll(context.TODO(), "pool1x") {
+				if res.Err != nil {
+					t.Fatal(res.Err)
+				}
+				total += len(res.Res)
+			}
+			if total != tc.want {
+				t.Fatalf("got %d votes, want %d", total, tc.want)
+			}
+			if got := int(requests.Load()); got != tc.requests {
+				t.Fatalf("made %d requests, want %d", got, tc.requests)
+			}
+		})
+	}
+}
+
+type closeTracker struct {
+	io.ReadCloser
+	closed *atomic.Bool
+}
+
+func (c closeTracker) Close() error {
+	c.closed.Store(true)
+	return c.ReadCloser.Close()
+}
+
+type trackingTransport struct{ closed *atomic.Bool }
+
+func (tr trackingTransport) RoundTrip(r *http.Request) (*http.Response, error) {
+	res, err := http.DefaultTransport.RoundTrip(r)
+	if err == nil {
+		res.Body = closeTracker{res.Body, tr.closed}
+	}
+	return res, err
+}
+
+// An error response's body is closed, not left to leak the connection.
+func TestNewEndpointsCloseErrorResponses(t *testing.T) {
 	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		page := r.URL.Query().Get("page")
-		items := make([]string, pages[page])
-		for i := range items {
-			items[i] = fmt.Sprintf(`{"tx_hash":"%s-%d","cert_index":0,"vote":"yes"}`, page, i)
-		}
 		w.Header().Set("Content-Type", "application/json")
-		_, _ = w.Write([]byte("[" + strings.Join(items, ",") + "]"))
+		w.WriteHeader(http.StatusNotFound)
+		_, _ = w.Write([]byte(`{"status_code":404,"error":"Not Found","message":"The requested component has not been found."}`))
 	}))
 	defer s.Close()
-	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{Server: s.URL, MaxRoutines: 1})
-	total := 0
-	for res := range api.PoolVotesAll(context.TODO(), "pool1x") {
-		if res.Err != nil {
-			t.Fatal(res.Err)
-		}
-		total += len(res.Res)
+	var closed atomic.Bool
+	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{
+		Server: s.URL,
+		Client: &http.Client{Transport: trackingTransport{&closed}},
+	})
+	if _, err := api.PoolVotes(context.TODO(), "pool1x", blockfrost.APIQueryParams{}); err == nil {
+		t.Fatal("expected the 404 as an error")
 	}
-	if total != 107 {
-		t.Fatalf("got %d votes, want 107", total)
+	if !closed.Load() {
+		t.Fatal("error response body was not closed")
 	}
 }
