@@ -24,7 +24,7 @@ To use this SDK, you first need to log in to [blockfrost.io](https://blockfrost.
 `blockfrost-go` can be installed through go get
 
 ```console
-$ go get https://github.com/blinklabs-io/blockfrost-go
+$ go get github.com/blinklabs-io/blockfrost-go
 ```
 
 ## Usage
