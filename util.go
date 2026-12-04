@@ -1,12 +1,14 @@
 package blockfrost
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"io/ioutil"
 	"net/http"
 	"net/url"
 	"strconv"
+	"sync"
 
 	"github.com/blockfrost/blockfrost-go/internal/version"
 )
@@ -140,4 +142,86 @@ func (ip *ipfsClient) handleRequest(req *http.Request) (res *http.Response, err 
 	}
 
 	return res, nil
+}
+
+// getJSON requests path below the server and decodes the response into out.
+func (c *apiClient) getJSON(ctx context.Context, path string, query url.Values, out any) error {
+	requestUrl, err := url.Parse(fmt.Sprintf("%s/%s", c.server, path))
+	if err != nil {
+		return err
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, requestUrl.String(), nil)
+	if err != nil {
+		return err
+	}
+	if query != nil {
+		req.URL.RawQuery = query.Encode()
+	}
+	res, err := c.handleRequest(req)
+	// handleRequest returns the response with its error on a non-200 status.
+	if res != nil {
+		defer res.Body.Close()
+	}
+	if err != nil {
+		return err
+	}
+	return json.NewDecoder(res.Body).Decode(out)
+}
+
+// pageParams encodes the paging parameters of a list endpoint. from and to
+// are sent only to endpoints that accept them.
+func pageParams(query APIQueryParams, withRange bool) url.Values {
+	if !withRange {
+		query.From = ""
+		query.To = ""
+	}
+	return formatParams(url.Values{}, query)
+}
+
+// fetchAllPages pages through a list endpoint 100 items at a time. Each
+// round fetches the next routines pages concurrently, and no further round
+// starts once a page comes back short or fails, so a short listing costs at
+// most one round of requests. A cancelled ctx stops the workers sending.
+func fetchAllPages[T, R any](
+	ctx context.Context,
+	routines int,
+	fetch func(context.Context, APIQueryParams) ([]T, error),
+	wrap func([]T, error) R,
+) <-chan R {
+	if routines < 1 {
+		routines = 1
+	}
+	ch := make(chan R, routines)
+	go func() {
+		defer close(ch)
+		for first := 1; ; first += routines {
+			var (
+				wg   sync.WaitGroup
+				mu   sync.Mutex
+				done bool
+			)
+			for page := first; page < first+routines; page++ {
+				wg.Add(1)
+				go func(page int) {
+					defer wg.Done()
+					query := APIQueryParams{Count: 100, Page: page}
+					items, err := fetch(ctx, query)
+					if len(items) != query.Count || err != nil {
+						mu.Lock()
+						done = true
+						mu.Unlock()
+					}
+					select {
+					case ch <- wrap(items, err):
+					case <-ctx.Done():
+					}
+				}(page)
+			}
+			wg.Wait()
+			if done || ctx.Err() != nil {
+				return
+			}
+		}
+	}()
+	return ch
 }

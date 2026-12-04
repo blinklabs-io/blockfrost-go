@@ -836,3 +836,27 @@ func (c *apiClient) PoolsExtendedAll(ctx context.Context) <-chan PoolsExtendedRe
 	}()
 	return ch
 }
+
+// PoolVote is a governance vote cast by a stake pool (/pools/{pool_id}/votes).
+type PoolVote struct {
+	TxHash    string `json:"tx_hash"`
+	CertIndex int    `json:"cert_index"`
+	Vote      string `json:"vote"`
+}
+
+type PoolVoteResult struct {
+	Res []PoolVote
+	Err error
+}
+
+// PoolVotes returns the governance votes a stake pool cast.
+func (c *apiClient) PoolVotes(ctx context.Context, poolID string, query APIQueryParams) (votes []PoolVote, err error) {
+	err = c.getJSON(ctx, fmt.Sprintf("%s/%s/votes", resourcePool, poolID), pageParams(query, false), &votes)
+	return votes, err
+}
+
+func (c *apiClient) PoolVotesAll(ctx context.Context, poolID string) <-chan PoolVoteResult {
+	return fetchAllPages(ctx, c.routines,
+		func(ctx context.Context, q APIQueryParams) ([]PoolVote, error) { return c.PoolVotes(ctx, poolID, q) },
+		func(res []PoolVote, err error) PoolVoteResult { return PoolVoteResult{Res: res, Err: err} })
+}

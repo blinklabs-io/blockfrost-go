@@ -1,0 +1,12 @@
+[
+    {
+        "tx_hash": "1b6cc33c4a1fe484b13b040527882d9ba9097a535dd196cdc0a60376c4cabd64",
+        "cert_index": 0,
+        "vote": "yes"
+    },
+    {
+        "tx_hash": "d25db3d72748537b8b93a4784d33a0ebd75bce0ab746f9c74e83bcec98f944e8",
+        "cert_index": 0,
+        "vote": "yes"
+    }
+]

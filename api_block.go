@@ -446,3 +446,45 @@ func (c *apiClient) BlockLatestTransactionsAll(ctx context.Context) <-chan Block
 	}()
 	return ch
 }
+
+// BlockTransactionCBOR is a transaction of a block with its CBOR
+// (/blocks/latest/txs/cbor and /blocks/{hash_or_number}/txs/cbor).
+type BlockTransactionCBOR struct {
+	TxHash string `json:"tx_hash"`
+	CBOR   string `json:"cbor"`
+}
+
+type BlockTransactionCBORResult struct {
+	Res []BlockTransactionCBOR
+	Err error
+}
+
+// BlockLatestTransactionsCBOR returns the transactions of the latest block
+// with their CBOR.
+func (c *apiClient) BlockLatestTransactionsCBOR(ctx context.Context, query APIQueryParams) (txs []BlockTransactionCBOR, err error) {
+	err = c.getJSON(ctx, resourceBlocksLatestTransactions+"/cbor", pageParams(query, false), &txs)
+	return txs, err
+}
+
+func (c *apiClient) BlockLatestTransactionsCBORAll(ctx context.Context) <-chan BlockTransactionCBORResult {
+	return fetchAllPages(ctx, c.routines, c.BlockLatestTransactionsCBOR,
+		func(res []BlockTransactionCBOR, err error) BlockTransactionCBORResult {
+			return BlockTransactionCBORResult{Res: res, Err: err}
+		})
+}
+
+// BlockTransactionsCBOR returns the transactions of a block with their CBOR.
+func (c *apiClient) BlockTransactionsCBOR(ctx context.Context, hashOrNumber string, query APIQueryParams) (txs []BlockTransactionCBOR, err error) {
+	err = c.getJSON(ctx, fmt.Sprintf("%s/%s/txs/cbor", resourceBlock, hashOrNumber), pageParams(query, false), &txs)
+	return txs, err
+}
+
+func (c *apiClient) BlockTransactionsCBORAll(ctx context.Context, hashOrNumber string) <-chan BlockTransactionCBORResult {
+	return fetchAllPages(ctx, c.routines,
+		func(ctx context.Context, q APIQueryParams) ([]BlockTransactionCBOR, error) {
+			return c.BlockTransactionsCBOR(ctx, hashOrNumber, q)
+		},
+		func(res []BlockTransactionCBOR, err error) BlockTransactionCBORResult {
+			return BlockTransactionCBORResult{Res: res, Err: err}
+		})
+}
