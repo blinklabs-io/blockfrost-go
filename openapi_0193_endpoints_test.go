@@ -11,7 +11,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/blockfrost/blockfrost-go"
+	"github.com/blinklabs-io/blockfrost-go"
 )
 
 // previewServer answers path with a response recorded from Blockfrost's
