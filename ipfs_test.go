@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/blockfrost/blockfrost-go"
+	"github.com/blinklabs-io/blockfrost-go"
 )
 
 func TestIPFSClientInit(t *testing.T) {
@@ -69,6 +69,7 @@ func TestIPFSObjectUnmarshal(t *testing.T) {
 }
 
 func TestIPFSResourceAddIntegration(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_IPFS_PROJECT_ID")
 	ipfs := blockfrost.NewIPFSClient(blockfrost.IPFSClientOptions{})
 
 	fp_up := filepath.Join(testdata, "json", "ipfs", "ipfs_object.json")

@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/blockfrost/blockfrost-go"
+	"github.com/blinklabs-io/blockfrost-go"
 )
 
 func TestMempoolUnmarshal(t *testing.T) {
@@ -74,6 +74,7 @@ func TestMempoolTransactionContentUnmarshal(t *testing.T) {
 }
 
 func TestMempoolIntegration(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	got, err := api.Mempool(context.TODO(), blockfrost.APIQueryParams{})

@@ -10,7 +10,7 @@ import (
 	"strconv"
 	"sync"
 
-	"github.com/blockfrost/blockfrost-go/internal/version"
+	"github.com/blinklabs-io/blockfrost-go/internal/version"
 )
 
 func handleAPIErrorResponse(res *http.Response) error {

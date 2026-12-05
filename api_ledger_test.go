@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/blockfrost/blockfrost-go"
+	"github.com/blinklabs-io/blockfrost-go"
 )
 
 func TestGenesisUnmarshall(t *testing.T) {
@@ -28,6 +28,7 @@ func TestGenesisUnmarshall(t *testing.T) {
 }
 
 func TestGenesisIntegration(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	got, err := api.Genesis(context.TODO())
