@@ -7,11 +7,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/blockfrost/blockfrost-go"
+	"github.com/blinklabs-io/blockfrost-go"
 )
 
 func TestResourceInfoIntegration(t *testing.T) {
 	t.Parallel()
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -30,6 +31,7 @@ func TestResourceInfoIntegration(t *testing.T) {
 
 func TestResourceHealthIntegration(t *testing.T) {
 	t.Parallel()
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -47,6 +49,7 @@ func TestResourceHealthIntegration(t *testing.T) {
 func TestResourceHealthClockIntegration(t *testing.T) {
 	t.Parallel()
 
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)

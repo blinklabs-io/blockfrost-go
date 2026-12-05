@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/blockfrost/blockfrost-go"
+	"github.com/blinklabs-io/blockfrost-go"
 )
 
 func TestAccountRegistrationHistoryDepositUnmarshal(t *testing.T) {
@@ -29,13 +29,14 @@ func TestResourceAccountIntegration(t *testing.T) {
 	t.Parallel()
 
 	inputStakeAddr := "stake1ux3g2c9dx2nhhehyrezyxpkstartcqmu9hk63qgfkccw5rqttygt7"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
 
 	got, err := api.Account(context.TODO(), inputStakeAddr)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err)
 	}
 
 	if reflect.DeepEqual(got, blockfrost.Account{}) {
@@ -46,6 +47,7 @@ func TestResourceAccountIntegration(t *testing.T) {
 func TestResourceAccountRewardsHistoryIntegration(t *testing.T) {
 	t.Parallel()
 	inputStakeAddr := "stake1ux3g2c9dx2nhhehyrezyxpkstartcqmu9hk63qgfkccw5rqttygt7"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -55,7 +57,7 @@ func TestResourceAccountRewardsHistoryIntegration(t *testing.T) {
 	}
 	got, err := api.AccountRewardsHistory(context.TODO(), inputStakeAddr, q)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err)
 	}
 	if reflect.DeepEqual(got, []blockfrost.AccountRewardsHistory{}) {
 		t.Fatalf("got null %+v", got)
@@ -67,6 +69,7 @@ func TestResourceAccountHistoryIntegration(t *testing.T) {
 	t.Parallel()
 
 	inputStakeAddr := "stake1ux3g2c9dx2nhhehyrezyxpkstartcqmu9hk63qgfkccw5rqttygt7"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -76,7 +79,7 @@ func TestResourceAccountHistoryIntegration(t *testing.T) {
 	}
 	got, err := api.AccountHistory(context.TODO(), inputStakeAddr, q)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err)
 	}
 
 	if reflect.DeepEqual(got, []blockfrost.AccountHistory{}) {
@@ -89,6 +92,7 @@ func TestResourceAccountDelegationHistoryIntregration(t *testing.T) {
 	t.Parallel()
 
 	inputStakeAddr := "stake1ux3g2c9dx2nhhehyrezyxpkstartcqmu9hk63qgfkccw5rqttygt7"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -97,7 +101,7 @@ func TestResourceAccountDelegationHistoryIntregration(t *testing.T) {
 	}
 	got, err := api.AccountDelegationHistory(context.TODO(), inputStakeAddr, q)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err)
 	}
 
 	if reflect.DeepEqual(got, []blockfrost.AccountDelegationHistory{}) {
@@ -109,6 +113,7 @@ func TestResourceAccountDelegationHistoryIntregration(t *testing.T) {
 func TestResourceAccountRegistrationHistoryIntegration(t *testing.T) {
 	t.Parallel()
 	inputStakeAddr := "stake1ux3g2c9dx2nhhehyrezyxpkstartcqmu9hk63qgfkccw5rqttygt7"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -118,7 +123,7 @@ func TestResourceAccountRegistrationHistoryIntegration(t *testing.T) {
 	}
 	got, err := api.AccountRegistrationHistory(context.TODO(), inputStakeAddr, q)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err)
 	}
 
 	if reflect.DeepEqual(got, []blockfrost.AccountRegistrationHistory{}) {
@@ -129,6 +134,7 @@ func TestResourceAccountRegistrationHistoryIntegration(t *testing.T) {
 func TestResourceAccountWithdrawalHistoryIntegration(t *testing.T) {
 	t.Parallel()
 	inputStakeAddr := "stake1ux3g2c9dx2nhhehyrezyxpkstartcqmu9hk63qgfkccw5rqttygt7"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -138,7 +144,7 @@ func TestResourceAccountWithdrawalHistoryIntegration(t *testing.T) {
 	}
 	got, err := api.AccountWithdrawalHistory(context.TODO(), inputStakeAddr, q)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err)
 	}
 
 	if reflect.DeepEqual(got, []blockfrost.AccountWithdrawalHistory{}) {
@@ -149,6 +155,7 @@ func TestResourceAccountWithdrawalHistoryIntegration(t *testing.T) {
 func TestResourceAccountMIRHistoryIntegration(t *testing.T) {
 	t.Parallel()
 	inputStakeAddr := "stake1ux3g2c9dx2nhhehyrezyxpkstartcqmu9hk63qgfkccw5rqttygt7"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -158,7 +165,7 @@ func TestResourceAccountMIRHistoryIntegration(t *testing.T) {
 	}
 	got, err := api.AccountMIRHistory(context.TODO(), inputStakeAddr, q)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err)
 	}
 
 	if reflect.DeepEqual(got, []blockfrost.AccountMIRHistory{}) {
@@ -169,6 +176,7 @@ func TestResourceAccountMIRHistoryIntegration(t *testing.T) {
 func TestResourceAccountAssociatedAddressesIntegration(t *testing.T) {
 	t.Parallel()
 	inputStakeAddr := "stake1ux3g2c9dx2nhhehyrezyxpkstartcqmu9hk63qgfkccw5rqttygt7"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -178,7 +186,7 @@ func TestResourceAccountAssociatedAddressesIntegration(t *testing.T) {
 	}
 	got, err := api.AccountAssociatedAddresses(context.TODO(), inputStakeAddr, q)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err)
 	}
 
 	if reflect.DeepEqual(got, []blockfrost.AccountAssociatedAddress{}) {
@@ -190,6 +198,7 @@ func TestResourceAccountAssociatedAssetsIntegration(t *testing.T) {
 	t.Parallel()
 
 	inputStakeAddr := "stake1u9ylzsgxaa6xctf4juup682ar3juj85n8tx3hthnljg47zctvm3rc"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -199,13 +208,14 @@ func TestResourceAccountAssociatedAssetsIntegration(t *testing.T) {
 	}
 	_, err := api.AccountAssociatedAssets(context.TODO(), inputStakeAddr, q)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err)
 	}
 }
 
 func TestResourceAccountAddressTotalIntegration(t *testing.T) {
 	t.Parallel()
 	inputStakeAddr := "stake1ux3g2c9dx2nhhehyrezyxpkstartcqmu9hk63qgfkccw5rqttygt7"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)
@@ -222,6 +232,7 @@ func TestResourceAccountAddressTotalIntegration(t *testing.T) {
 func TestResourceAccountTransactionsIntegration(t *testing.T) {
 	t.Parallel()
 	inputStakeAddr := "stake1ux3g2c9dx2nhhehyrezyxpkstartcqmu9hk63qgfkccw5rqttygt7"
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{},
 	)

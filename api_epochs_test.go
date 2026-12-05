@@ -7,10 +7,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/blockfrost/blockfrost-go"
+	"github.com/blinklabs-io/blockfrost-go"
 )
 
 func TestEpochLatestIntegration(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	got, err := api.EpochLatest(context.TODO())
@@ -24,6 +25,7 @@ func TestEpochLatestIntegration(t *testing.T) {
 }
 
 func TestLatestEpochParametersIntegration(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	got, err := api.LatestEpochParameters(context.TODO())
@@ -37,6 +39,7 @@ func TestLatestEpochParametersIntegration(t *testing.T) {
 }
 
 func TestEpochIntegration(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	got, err := api.Epoch(context.TODO(), 225)
@@ -49,6 +52,7 @@ func TestEpochIntegration(t *testing.T) {
 }
 
 func TestEpochNextIntegration(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	got, err := api.EpochsNext(context.TODO(), 225, blockfrost.APIQueryParams{Count: 5})
@@ -61,6 +65,7 @@ func TestEpochNextIntegration(t *testing.T) {
 }
 
 func TestEpochsPreviousIntegration(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	got, err := api.EpochsPrevious(context.TODO(), 225, blockfrost.APIQueryParams{Count: 5})
@@ -73,6 +78,7 @@ func TestEpochsPreviousIntegration(t *testing.T) {
 }
 
 func TestEpochStakeDistributionIntegration(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	got, err := api.EpochStakeDistribution(context.TODO(), 225, blockfrost.APIQueryParams{Count: 5})
@@ -85,6 +91,7 @@ func TestEpochStakeDistributionIntegration(t *testing.T) {
 }
 
 func TestEpochStakeDistributionByPoolIntegration(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	pool := "pool1pu5jlj4q9w9jlxeu370a3c9myx47md5j5m2str0naunn2q3lkdy"
@@ -98,6 +105,7 @@ func TestEpochStakeDistributionByPoolIntegration(t *testing.T) {
 }
 
 func TestEpochBlockDistributionIntegration(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	got, err := api.EpochBlockDistribution(context.TODO(), 225, blockfrost.APIQueryParams{Count: 5})
@@ -110,6 +118,7 @@ func TestEpochBlockDistributionIntegration(t *testing.T) {
 }
 
 func TestEpochBlockDistributionByPoolIntegration(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	pool := "pool1pu5jlj4q9w9jlxeu370a3c9myx47md5j5m2str0naunn2q3lkdy"
@@ -123,6 +132,7 @@ func TestEpochBlockDistributionByPoolIntegration(t *testing.T) {
 }
 
 func TestEpochParametersIntegration(t *testing.T) {
+	requireProjectID(t, "BLOCKFROST_PROJECT_ID")
 	api := blockfrost.NewAPIClient(blockfrost.APIClientOptions{})
 
 	got, err := api.EpochParameters(context.TODO(), 453)
