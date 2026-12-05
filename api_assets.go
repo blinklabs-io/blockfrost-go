@@ -505,3 +505,37 @@ func (c *apiClient) AssetsByPolicyAll(ctx context.Context, policyId string) <-ch
 	}()
 	return ch
 }
+
+// AssetUTXO is an unspent output holding an asset (/assets/{asset}/utxos).
+type AssetUTXO struct {
+	Address     string          `json:"address"`
+	TxHash      string          `json:"tx_hash"`
+	OutputIndex int             `json:"output_index"`
+	Amount      []AddressAmount `json:"amount"`
+	Block       string          `json:"block"`
+	BlockHeight int             `json:"block_height"`
+	BlockTime   int             `json:"block_time"`
+	DataHash    *string         `json:"data_hash"`
+	InlineDatum *string         `json:"inline_datum"`
+	// InlineDatumJSON is the inline datum in detailed schema JSON, or nil.
+	InlineDatumJSON     any     `json:"inline_datum_json"`
+	ReferenceScriptHash *string `json:"reference_script_hash"`
+}
+
+type AssetUTXOResult struct {
+	Res []AssetUTXO
+	Err error
+}
+
+// AssetUTXOs returns the unspent outputs holding an asset. It accepts from
+// and to block positions.
+func (c *apiClient) AssetUTXOs(ctx context.Context, asset string, query APIQueryParams) (utxos []AssetUTXO, err error) {
+	err = c.getJSON(ctx, fmt.Sprintf("%s/%s/%s", resourceAssets, asset, resourceUTXOs), pageParams(query, true), &utxos)
+	return utxos, err
+}
+
+func (c *apiClient) AssetUTXOsAll(ctx context.Context, asset string) <-chan AssetUTXOResult {
+	return fetchAllPages(ctx, c.routines,
+		func(ctx context.Context, q APIQueryParams) ([]AssetUTXO, error) { return c.AssetUTXOs(ctx, asset, q) },
+		func(res []AssetUTXO, err error) AssetUTXOResult { return AssetUTXOResult{Res: res, Err: err} })
+}

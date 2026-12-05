@@ -952,3 +952,37 @@ func (c *apiClient) AccountTransactionsAll(ctx context.Context, stakeAddress str
 	}()
 	return ch
 }
+
+// AccountUTXO is an unspent output of an address associated with a stake
+// account (/accounts/{stake_address}/utxos).
+type AccountUTXO struct {
+	Address             string          `json:"address"`
+	TxHash              string          `json:"tx_hash"`
+	TxIndex             int             `json:"tx_index"`
+	OutputIndex         int             `json:"output_index"`
+	Amount              []AddressAmount `json:"amount"`
+	Block               string          `json:"block"`
+	DataHash            *string         `json:"data_hash"`
+	InlineDatum         *string         `json:"inline_datum"`
+	ReferenceScriptHash *string         `json:"reference_script_hash"`
+}
+
+type AccountUTXOResult struct {
+	Res []AccountUTXO
+	Err error
+}
+
+// AccountUTXOs returns the unspent outputs of the addresses associated with
+// a stake account.
+func (c *apiClient) AccountUTXOs(ctx context.Context, stakeAddress string, query APIQueryParams) (utxos []AccountUTXO, err error) {
+	err = c.getJSON(ctx, fmt.Sprintf("%s/%s/%s", resourceAccount, stakeAddress, resourceUTXOs), pageParams(query, false), &utxos)
+	return utxos, err
+}
+
+func (c *apiClient) AccountUTXOsAll(ctx context.Context, stakeAddress string) <-chan AccountUTXOResult {
+	return fetchAllPages(ctx, c.routines,
+		func(ctx context.Context, q APIQueryParams) ([]AccountUTXO, error) {
+			return c.AccountUTXOs(ctx, stakeAddress, q)
+		},
+		func(res []AccountUTXO, err error) AccountUTXOResult { return AccountUTXOResult{Res: res, Err: err} })
+}

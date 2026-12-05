@@ -325,3 +325,36 @@ func (c *apiClient) ScriptDatumCBOR(ctx context.Context, datumHash string) (sdc 
 	}
 	return sdc, nil
 }
+
+// ScriptUTXO is an unspent output carrying a reference script
+// (/scripts/{script_hash}/utxos).
+type ScriptUTXO struct {
+	Address             string          `json:"address"`
+	TxHash              string          `json:"tx_hash"`
+	OutputIndex         int             `json:"output_index"`
+	Amount              []AddressAmount `json:"amount"`
+	Block               string          `json:"block"`
+	DataHash            *string         `json:"data_hash"`
+	InlineDatum         *string         `json:"inline_datum"`
+	ReferenceScriptHash string          `json:"reference_script_hash"`
+}
+
+type ScriptUTXOResult struct {
+	Res []ScriptUTXO
+	Err error
+}
+
+// ScriptUTXOs returns the unspent outputs carrying a script as their
+// reference script.
+func (c *apiClient) ScriptUTXOs(ctx context.Context, scriptHash string, query APIQueryParams) (utxos []ScriptUTXO, err error) {
+	err = c.getJSON(ctx, fmt.Sprintf("%s/%s/%s", resourceScripts, scriptHash, resourceUTXOs), pageParams(query, false), &utxos)
+	return utxos, err
+}
+
+func (c *apiClient) ScriptUTXOsAll(ctx context.Context, scriptHash string) <-chan ScriptUTXOResult {
+	return fetchAllPages(ctx, c.routines,
+		func(ctx context.Context, q APIQueryParams) ([]ScriptUTXO, error) {
+			return c.ScriptUTXOs(ctx, scriptHash, q)
+		},
+		func(res []ScriptUTXO, err error) ScriptUTXOResult { return ScriptUTXOResult{Res: res, Err: err} })
+}
