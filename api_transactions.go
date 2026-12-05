@@ -284,6 +284,7 @@ type TransactionMetadataCbor struct {
 	Label string `json:"label"`
 }
 
+// Purpose is "spend", "mint", "cert", "reward", "vote" or "propose".
 type TransactionRedeemer struct {
 	TxIndex          int    `json:"tx_index"`
 	Purpose          string `json:"purpose"`

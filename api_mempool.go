@@ -93,6 +93,7 @@ type MempoolTransactionInput struct {
 	Reference   bool    `json:"reference"`
 }
 
+// Purpose is "spend", "mint", "cert", "reward", "vote" or "propose".
 type MempoolTransactionRedeemers struct {
 	TxIndex   int    `json:"tx_index"`
 	Purpose   string `json:"purpose"`
