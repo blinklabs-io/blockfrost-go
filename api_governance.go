@@ -127,8 +127,11 @@ type ProposalWithdrawal struct {
 }
 
 type ProposalVote struct {
+	// Counted indicates whether the vote counts toward the proposal tally.
+	Counted   bool   `json:"counted"`
 	TxHash    string `json:"tx_hash"`
 	CertIndex int    `json:"cert_index"`
+	// Voter is a CIP-129 cc_hot1 ID for constitutional committee votes.
 	Voter     string `json:"voter"`
 	VoterRole string `json:"voter_role"`
 	Vote      string `json:"vote"`

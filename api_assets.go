@@ -505,3 +505,48 @@ func (c *apiClient) AssetsByPolicyAll(ctx context.Context, policyId string) <-ch
 	}()
 	return ch
 }
+
+// AssetUTXO is an unspent output containing a native asset.
+type AssetUTXO struct {
+	Address     string `json:"address"`
+	TxHash      string `json:"tx_hash"`
+	OutputIndex int    `json:"output_index"`
+	Amount      []struct {
+		Unit     string `json:"unit"`
+		Quantity string `json:"quantity"`
+	} `json:"amount"`
+	Block               string      `json:"block"`
+	DataHash            *string     `json:"data_hash"`
+	InlineDatum         *string     `json:"inline_datum"`
+	BlockHeight         int         `json:"block_height"`
+	BlockTime           int         `json:"block_time"`
+	InlineDatumJSON     interface{} `json:"inline_datum_json"`
+	ReferenceScriptHash *string     `json:"reference_script_hash"`
+}
+
+// AssetUTXOs returns a paginated list of unspent outputs containing the asset.
+func (c *apiClient) AssetUTXOs(ctx context.Context, asset string, query APIQueryParams) (trs []AssetUTXO, err error) {
+	requestUrl, err := url.Parse(fmt.Sprintf("%s/%s/%s/%s", c.server, resourceAssets, asset, "utxos"))
+	if err != nil {
+		return
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, requestUrl.String(), nil)
+	if err != nil {
+		return
+	}
+
+	v := req.URL.Query()
+	v = formatParams(v, query)
+	req.URL.RawQuery = v.Encode()
+
+	res, err := c.handleRequest(req)
+	if err != nil {
+		return
+	}
+	defer res.Body.Close()
+
+	if err = json.NewDecoder(res.Body).Decode(&trs); err != nil {
+		return
+	}
+	return trs, nil
+}

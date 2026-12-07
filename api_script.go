@@ -38,7 +38,7 @@ type ScriptRedeemer struct {
 	// The index of the redeemer pointer in the transaction
 	TxIndex int `json:"tx_index"`
 
-	// Validation purpose. Enum: "spend" "mint" "cert" "reward"
+	// Validation purpose. Enum: "spend" "mint" "cert" "reward" "vote" "propose"
 	Purpose string `json:"purpose"`
 
 	// Datum hash
@@ -324,4 +324,46 @@ func (c *apiClient) ScriptDatumCBOR(ctx context.Context, datumHash string) (sdc 
 		return
 	}
 	return sdc, nil
+}
+
+// ScriptUTXO is an unspent output holding a reference script (CIP-33).
+type ScriptUTXO struct {
+	Address     string `json:"address"`
+	TxHash      string `json:"tx_hash"`
+	OutputIndex int    `json:"output_index"`
+	Amount      []struct {
+		Unit     string `json:"unit"`
+		Quantity string `json:"quantity"`
+	} `json:"amount"`
+	Block               string  `json:"block"`
+	DataHash            *string `json:"data_hash"`
+	InlineDatum         *string `json:"inline_datum"`
+	ReferenceScriptHash string  `json:"reference_script_hash"`
+}
+
+// ScriptUTXOs returns a paginated list of outputs holding the script as a reference script.
+func (c *apiClient) ScriptUTXOs(ctx context.Context, scriptHash string, query APIQueryParams) (trs []ScriptUTXO, err error) {
+	requestUrl, err := url.Parse(fmt.Sprintf("%s/%s/%s/%s", c.server, resourceScripts, scriptHash, "utxos"))
+	if err != nil {
+		return
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, requestUrl.String(), nil)
+	if err != nil {
+		return
+	}
+
+	v := req.URL.Query()
+	v = formatParams(v, APIQueryParams{Count: query.Count, Page: query.Page, Order: query.Order})
+	req.URL.RawQuery = v.Encode()
+
+	res, err := c.handleRequest(req)
+	if err != nil {
+		return
+	}
+	defer res.Body.Close()
+
+	if err = json.NewDecoder(res.Body).Decode(&trs); err != nil {
+		return
+	}
+	return trs, nil
 }

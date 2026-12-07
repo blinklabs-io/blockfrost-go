@@ -132,6 +132,7 @@ type APIClient interface {
 	AssetsAll(ctx context.Context) <-chan AssetByPolicyResult
 	AssetHistory(ctx context.Context, asset string, query APIQueryParams) ([]AssetHistory, error)
 	AssetHistoryAll(ctx context.Context, asset string) <-chan AssetHistoryResult
+	AssetUTXOs(ctx context.Context, asset string, query APIQueryParams) ([]AssetUTXO, error)
 	AssetTransactions(ctx context.Context, asset string, query APIQueryParams) ([]AssetTransaction, error)
 	AssetTransactionsAll(ctx context.Context, asset string) <-chan AssetTransactionResult
 	AssetAddresses(ctx context.Context, asset string, query APIQueryParams) ([]AssetAddress, error)
@@ -162,6 +163,7 @@ type APIClient interface {
 	Script(ctx context.Context, address string) (Script, error)
 	Scripts(ctx context.Context, query APIQueryParams) ([]Script, error)
 	ScriptsAll(ctx context.Context) <-chan ScriptAllResult
+	ScriptUTXOs(ctx context.Context, scriptHash string, query APIQueryParams) ([]ScriptUTXO, error)
 	ScriptRedeemers(ctx context.Context, address string, query APIQueryParams) ([]ScriptRedeemer, error)
 	ScriptRedeemersAll(ctx context.Context, address string) <-chan ScriptRedeemerResult
 	ScriptJSON(ctx context.Context, scriptHash string) (ScriptJSON, error)

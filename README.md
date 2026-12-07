@@ -102,6 +102,8 @@ func main() {
 
 More examples of usage can be found in [`example`](https://github.com/blockfrost/blockfrost-go/tree/master/example) folder.
 
+Supports [OpenAPI 0.1.93](https://github.com/demeter-run/blockfrost-openapi/blob/4f85107/openapi.yaml), including `ScriptUTXOs`, `AssetUTXOs`, asset transaction `From`/`To` filters, and proposal vote `Counted` status. Redeemer purposes include `vote` and `propose`.
+
 ## Developing
 
 Set `BLOCKFROST_PROJECT_ID` env variable:
