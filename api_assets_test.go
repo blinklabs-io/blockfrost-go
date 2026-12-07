@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/blockfrost/blockfrost-go"
+	"github.com/demeter-run/blockfrost-go"
 )
 
 func TestAssetUnmarshal(t *testing.T) {

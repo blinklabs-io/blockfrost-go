@@ -5,7 +5,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/blockfrost/blockfrost-go"
+	"github.com/demeter-run/blockfrost-go"
 )
 
 func TestResourcePoolsIntegration(t *testing.T) {

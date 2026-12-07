@@ -16,7 +16,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/blockfrost/blockfrost-go"
+	"github.com/demeter-run/blockfrost-go"
 )
 
 var (

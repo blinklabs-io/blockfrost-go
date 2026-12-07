@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/blockfrost/blockfrost-go"
+	"github.com/demeter-run/blockfrost-go"
 )
 
 func TestMempoolUnmarshal(t *testing.T) {

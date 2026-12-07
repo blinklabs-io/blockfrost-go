@@ -14,7 +14,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/blockfrost/blockfrost-go"
+	"github.com/demeter-run/blockfrost-go"
 )
 
 var (

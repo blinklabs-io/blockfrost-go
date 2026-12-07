@@ -7,9 +7,9 @@
 
 # Official Blockfrost SDK Client
 
-[![Build status](https://github.com/blockfrost/blockfrost-go/actions/workflows/test.yml/badge.svg?branch=staging)](https://github.com/blockfrost/blockfrost-go/actions/workflows/test.yml)
-[![Go report card](https://goreportcard.com/badge/github.com/blockfrost/blockfrost-go)](https://goreportcard.com/report/github.com/blockfrost/blockfrost-go)
-[![GoDoc](https://godoc.org/github.com/blockfrost/blockfrost-go?status.svg)](https://godoc.org/github.com/blockfrost/blockfrost-go)
+[![Build status](https://github.com/demeter-run/blockfrost-go/actions/workflows/test.yml/badge.svg?branch=master)](https://github.com/demeter-run/blockfrost-go/actions/workflows/test.yml)
+[![Go report card](https://goreportcard.com/badge/github.com/demeter-run/blockfrost-go)](https://goreportcard.com/report/github.com/demeter-run/blockfrost-go)
+[![GoDoc](https://godoc.org/github.com/demeter-run/blockfrost-go?status.svg)](https://godoc.org/github.com/demeter-run/blockfrost-go)
 
 ## Getting started
 
@@ -24,8 +24,11 @@ To use this SDK, you first need to log in to [blockfrost.io](https://blockfrost.
 `blockfrost-go` can be installed through go get
 
 ```console
-$ go get https://github.com/blockfrost/blockfrost-go
+$ go get github.com/demeter-run/blockfrost-go
 ```
+
+Existing users should replace `github.com/blockfrost/blockfrost-go` imports with
+`github.com/demeter-run/blockfrost-go`. The package name remains `blockfrost`.
 
 ## Usage
 
@@ -39,7 +42,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/blockfrost/blockfrost-go"
+	"github.com/demeter-run/blockfrost-go"
 )
 
 func main() {
@@ -72,7 +75,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/blockfrost/blockfrost-go"
+	"github.com/demeter-run/blockfrost-go"
 )
 
 var (
@@ -100,7 +103,7 @@ func main() {
 }
 ```
 
-More examples of usage can be found in [`example`](https://github.com/blockfrost/blockfrost-go/tree/master/example) folder.
+More examples of usage can be found in [`example`](https://github.com/demeter-run/blockfrost-go/tree/master/example) folder.
 
 Supports [OpenAPI 0.1.93](https://github.com/demeter-run/blockfrost-openapi/blob/4f85107/openapi.yaml), including `ScriptUTXOs`, `AssetUTXOs`, asset transaction `From`/`To` filters, and proposal vote `Counted` status. Redeemer purposes include `vote` and `propose`.
 
@@ -132,4 +135,4 @@ go test -gen
 
 ## License
 
-Licensed under the [Apache License 2.0](https://opensource.org/licenses/Apache-2.0), see [`LICENSE`](https://github.com/blockfrost/blockfrost-go/blob/master/LICENSE)
+Licensed under the [Apache License 2.0](https://opensource.org/licenses/Apache-2.0), see [`LICENSE`](https://github.com/demeter-run/blockfrost-go/blob/master/LICENSE)
