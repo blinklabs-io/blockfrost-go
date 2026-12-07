@@ -91,7 +91,7 @@ var (
 
 func computeSignature(t time.Time, payload []byte, secret string) []byte {
 	mac := hmac.New(sha256.New, []byte(secret))
-	mac.Write([]byte(fmt.Sprintf("%d", t.Unix())))
+	mac.Write(fmt.Appendf(nil, "%d", t.Unix()))
 	mac.Write([]byte("."))
 	mac.Write(payload)
 	return mac.Sum(nil)
@@ -110,8 +110,8 @@ func parseSignatureHeader(header string) (*signedHeader, error) {
 	}
 
 	// Signed header looks like "t=1495999758,v1=ABC,v1=DEF,v0=GHI"
-	pairs := strings.Split(header, ",")
-	for _, pair := range pairs {
+	pairs := strings.SplitSeq(header, ",")
+	for pair := range pairs {
 		parts := strings.Split(pair, "=")
 		if len(parts) != 2 {
 			return sh, ErrInvalidHeader
@@ -165,7 +165,7 @@ func VerifyWebhookSignatureIgnoringTolerance(payload []byte, header string, secr
 
 func verifyWebhookSignature(payload []byte, sigHeader string, secret string, tolerance time.Duration, enforceTolerance bool) (*WebhookEvent, error) {
 	// First unmarshal into a generic map to inspect the type
-	var genericEvent map[string]interface{}
+	var genericEvent map[string]any
 	if err := json.Unmarshal(payload, &genericEvent); err != nil {
 		return nil, fmt.Errorf("Failed to parse webhook body json: %s", err)
 	}

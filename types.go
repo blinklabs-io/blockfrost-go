@@ -26,7 +26,7 @@ const (
 // APIError is used to describe errors from the API.
 // See https://docs.blockfrost.io/#section/Errors
 type APIError struct {
-	Response interface{}
+	Response any
 }
 
 func (e *APIError) Error() string {

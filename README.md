@@ -19,6 +19,8 @@ To use this SDK, you first need to log in to [blockfrost.io](https://blockfrost.
 
 <br/>
 
+Requires Go 1.26 or newer.
+
 ## Installation
 
 `blockfrost-go` can be installed through go get
@@ -46,14 +48,11 @@ import (
 )
 
 func main() {
-	api, err := blockfrost.NewAPIClient(
+	api := blockfrost.NewAPIClient(
 		blockfrost.APIClientOptions{
             ProjectID: "YOUR_PROJECT_ID_HERE", // Exclude to load from env:BLOCKFROST_PROJECT_ID
         },
 	)
-	if err != nil {
-		log.Fatal(err)
-	}
 
 	info, err := api.Info(context.TODO())
 	if err != nil {
@@ -121,11 +120,15 @@ To run specific test:
 go test -run <name>
 ```
 
-To run all tests:
+To run all tests, including the live Cardano and IPFS integration tests, set
+`BLOCKFROST_PROJECT_ID` and `BLOCKFROST_IPFS_PROJECT_ID`, then run:
 
 ```
 make test
 ```
+
+To write a coverage profile, run `make coverage`. To open its HTML report, run
+`make coverage-html`.
 
 To generate missing .golden file
 

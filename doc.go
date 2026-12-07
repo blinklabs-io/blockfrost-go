@@ -9,7 +9,7 @@
 		environment variable BLOCKFROST_PROJECT_ID
 
 		func main() {
-			api, err := blockfrost.NewAPIClient(
+			api := blockfrost.NewAPIClient(
 				blockfrost.APIClientOptions{},
 			)
 			...

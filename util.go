@@ -3,7 +3,7 @@ package blockfrost
 import (
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
+	"io"
 	"net/http"
 	"net/url"
 	"strconv"
@@ -63,7 +63,7 @@ func handleAPIErrorResponse(res *http.Response) error {
 			Response: ise,
 		}
 	default:
-		data, err := ioutil.ReadAll(res.Body)
+		data, err := io.ReadAll(res.Body)
 		if err != nil {
 			return err
 		}

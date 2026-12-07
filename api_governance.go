@@ -44,7 +44,7 @@ type Drep struct {
 type DrepListMetadata struct {
 	URL          string         `json:"url"`
 	Hash         string         `json:"hash"`
-	JSONMetadata interface{}    `json:"json_metadata"`
+	JSONMetadata any            `json:"json_metadata"`
 	Bytes        *string        `json:"bytes"`
 	Error        *MetadataError `json:"error"`
 }
@@ -66,7 +66,7 @@ type DrepMetadata struct {
 	Hex          string         `json:"hex"`
 	URL          string         `json:"url"`
 	Hash         string         `json:"hash"`
-	JSONMetadata interface{}    `json:"json_metadata"`
+	JSONMetadata any            `json:"json_metadata"`
 	Bytes        *string        `json:"bytes"`
 	Error        *MetadataError `json:"error"`
 }
@@ -100,25 +100,25 @@ type Proposal struct {
 }
 
 type ProposalDetails struct {
-	TxHash                string                  `json:"tx_hash"`
-	CertIndex             int                     `json:"cert_index"`
-	GovernanceType        string                  `json:"governance_type"`
-	ID                    string                  `json:"id"`
-	Deposit               string                  `json:"deposit"`
-	ReturnAddress         string                  `json:"return_address"`
-	GovernanceDescription *map[string]interface{} `json:"governance_description"`
-	RatifiedEpoch         *int                    `json:"ratified_epoch"`
-	EnactedEpoch          *int                    `json:"enacted_epoch"`
-	DroppedEpoch          *int                    `json:"dropped_epoch"`
-	ExpiredEpoch          *int                    `json:"expired_epoch"`
-	Expiration            int                     `json:"expiration"`
+	TxHash                string          `json:"tx_hash"`
+	CertIndex             int             `json:"cert_index"`
+	GovernanceType        string          `json:"governance_type"`
+	ID                    string          `json:"id"`
+	Deposit               string          `json:"deposit"`
+	ReturnAddress         string          `json:"return_address"`
+	GovernanceDescription *map[string]any `json:"governance_description"`
+	RatifiedEpoch         *int            `json:"ratified_epoch"`
+	EnactedEpoch          *int            `json:"enacted_epoch"`
+	DroppedEpoch          *int            `json:"dropped_epoch"`
+	ExpiredEpoch          *int            `json:"expired_epoch"`
+	Expiration            int             `json:"expiration"`
 }
 
 type ProposalParameters struct {
-	TxHash     string                 `json:"tx_hash"`
-	CertIndex  int                    `json:"cert_index"`
-	ID         string                 `json:"id"`
-	Parameters map[string]interface{} `json:"parameters"`
+	TxHash     string         `json:"tx_hash"`
+	CertIndex  int            `json:"cert_index"`
+	ID         string         `json:"id"`
+	Parameters map[string]any `json:"parameters"`
 }
 
 type ProposalWithdrawal struct {
@@ -138,13 +138,13 @@ type ProposalVote struct {
 }
 
 type ProposalMetadata struct {
-	TxHash       string      `json:"tx_hash"`
-	CertIndex    int         `json:"cert_index"`
-	ID           string      `json:"id"`
-	URL          string      `json:"url"`
-	Hash         string      `json:"hash"`
-	JSONMetadata interface{} `json:"json_metadata"`
-	Bytes        string      `json:"bytes"`
+	TxHash       string `json:"tx_hash"`
+	CertIndex    int    `json:"cert_index"`
+	ID           string `json:"id"`
+	URL          string `json:"url"`
+	Hash         string `json:"hash"`
+	JSONMetadata any    `json:"json_metadata"`
+	Bytes        string `json:"bytes"`
 }
 
 type ProposalMetadataV2 struct {
@@ -153,7 +153,7 @@ type ProposalMetadataV2 struct {
 	ID           string         `json:"id"`
 	URL          string         `json:"url"`
 	Hash         string         `json:"hash"`
-	JSONMetadata interface{}    `json:"json_metadata"`
+	JSONMetadata any            `json:"json_metadata"`
 	Bytes        *string        `json:"bytes"`
 	Error        *MetadataError `json:"error"`
 }
@@ -295,7 +295,7 @@ func (c *apiClient) CommitteeVotesAll(ctx context.Context) <-chan CommitteeVoteR
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan CommitteeVoteResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -365,7 +365,7 @@ func (c *apiClient) CommitteeMemberVotesAll(ctx context.Context, ccID string) <-
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan CommitteeVoteResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -438,7 +438,7 @@ func (c *apiClient) DrepsAll(ctx context.Context) <-chan DrepResult {
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan DrepResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -554,7 +554,7 @@ func (c *apiClient) DrepDelegatorsAll(ctx context.Context, drepId string) <-chan
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan DrepDelegatorResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -624,7 +624,7 @@ func (c *apiClient) DrepUpdatesAll(ctx context.Context, drepId string) <-chan Dr
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan DrepUpdateResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -694,7 +694,7 @@ func (c *apiClient) DrepVotesAll(ctx context.Context, drepId string) <-chan Drep
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan DrepVoteResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -766,7 +766,7 @@ func (c *apiClient) ProposalsAll(ctx context.Context) <-chan ProposalResult {
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan ProposalResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -997,7 +997,7 @@ func (c *apiClient) ProposalVotesByGovActionIDAll(ctx context.Context, govAction
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan ProposalVoteResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -1069,7 +1069,7 @@ func (c *apiClient) ProposalWithdrawalsAll(ctx context.Context, txHash string, c
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan ProposalWithdrawalResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -1139,7 +1139,7 @@ func (c *apiClient) ProposalVotesAll(ctx context.Context, txHash string, certInd
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan ProposalVoteResult, wg *sync.WaitGroup) {
 			defer wg.Done()

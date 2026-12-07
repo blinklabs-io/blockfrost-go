@@ -145,7 +145,7 @@ func (c *apiClient) MempoolAll(ctx context.Context) <-chan MempoolResult {
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan MempoolResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -234,7 +234,7 @@ func (c *apiClient) MempoolByAddressAll(ctx context.Context, address string) <-c
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan MempoolResult, wg *sync.WaitGroup) {
 			defer wg.Done()

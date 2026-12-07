@@ -13,7 +13,7 @@ import (
 
 func TestAssetUnmarshal(t *testing.T) {
 
-	var onchainMetadata interface{} = map[string]interface{}{
+	var onchainMetadata any = map[string]any{
 		"image":       "ipfs://ipfs/QmfKyJ4tuvHowwKQCbCHj4L5T3fSj8cjs7Aau8V7BWv226",
 		"name":        "My NFT token",
 		"description": "optional",
@@ -132,9 +132,9 @@ func TestResourceAssetsByPolicyIntegration(t *testing.T) {
 	testIntUtil(t, fp, &got, &want)
 }
 
-type withCustomTest func() func(got interface{}, want interface{})
+type withCustomTest func() func(got any, want any)
 
-func testIntUtil(t *testing.T, fp string, got interface{}, want interface{}, opts ...withCustomTest) {
+func testIntUtil(t *testing.T, fp string, got any, want any, opts ...withCustomTest) {
 	if *update {
 		data, err := json.Marshal(got)
 		if err != nil {

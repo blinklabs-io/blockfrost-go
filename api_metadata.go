@@ -30,7 +30,7 @@ type MetadataTxContentInJSON struct {
 	TxHash string `json:"tx_hash"`
 	// 	string or object or Array of any or integer or number or boolean Nullable
 	// Content of the JSON metadata
-	JSONMetadata *interface{} `json:"json_metadata"`
+	JSONMetadata *any `json:"json_metadata"`
 }
 
 // MetadataTxContentInCBOR return Transaction metadata content in CBOR
@@ -94,7 +94,7 @@ func (c *apiClient) MetadataTxLabelsAll(ctx context.Context) <-chan MetadataTxLa
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan MetadataTxLabelResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -167,7 +167,7 @@ func (c *apiClient) MetadataTxContentInJSONAll(ctx context.Context, label string
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan MetadataTxContentInJSONResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -240,7 +240,7 @@ func (c *apiClient) MetadataTxContentInCBORAll(ctx context.Context, label string
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan MetadataTxContentInCBORResult, wg *sync.WaitGroup) {
 			defer wg.Done()

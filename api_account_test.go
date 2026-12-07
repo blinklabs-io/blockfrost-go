@@ -35,7 +35,7 @@ func TestResourceAccountIntegration(t *testing.T) {
 
 	got, err := api.Account(context.TODO(), inputStakeAddr)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err)
 	}
 
 	if reflect.DeepEqual(got, blockfrost.Account{}) {
@@ -55,7 +55,7 @@ func TestResourceAccountRewardsHistoryIntegration(t *testing.T) {
 	}
 	got, err := api.AccountRewardsHistory(context.TODO(), inputStakeAddr, q)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err)
 	}
 	if reflect.DeepEqual(got, []blockfrost.AccountRewardsHistory{}) {
 		t.Fatalf("got null %+v", got)
@@ -76,7 +76,7 @@ func TestResourceAccountHistoryIntegration(t *testing.T) {
 	}
 	got, err := api.AccountHistory(context.TODO(), inputStakeAddr, q)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err)
 	}
 
 	if reflect.DeepEqual(got, []blockfrost.AccountHistory{}) {
@@ -97,7 +97,7 @@ func TestResourceAccountDelegationHistoryIntregration(t *testing.T) {
 	}
 	got, err := api.AccountDelegationHistory(context.TODO(), inputStakeAddr, q)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err)
 	}
 
 	if reflect.DeepEqual(got, []blockfrost.AccountDelegationHistory{}) {
@@ -118,7 +118,7 @@ func TestResourceAccountRegistrationHistoryIntegration(t *testing.T) {
 	}
 	got, err := api.AccountRegistrationHistory(context.TODO(), inputStakeAddr, q)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err)
 	}
 
 	if reflect.DeepEqual(got, []blockfrost.AccountRegistrationHistory{}) {
@@ -138,7 +138,7 @@ func TestResourceAccountWithdrawalHistoryIntegration(t *testing.T) {
 	}
 	got, err := api.AccountWithdrawalHistory(context.TODO(), inputStakeAddr, q)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err)
 	}
 
 	if reflect.DeepEqual(got, []blockfrost.AccountWithdrawalHistory{}) {
@@ -158,7 +158,7 @@ func TestResourceAccountMIRHistoryIntegration(t *testing.T) {
 	}
 	got, err := api.AccountMIRHistory(context.TODO(), inputStakeAddr, q)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err)
 	}
 
 	if reflect.DeepEqual(got, []blockfrost.AccountMIRHistory{}) {
@@ -178,7 +178,7 @@ func TestResourceAccountAssociatedAddressesIntegration(t *testing.T) {
 	}
 	got, err := api.AccountAssociatedAddresses(context.TODO(), inputStakeAddr, q)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err)
 	}
 
 	if reflect.DeepEqual(got, []blockfrost.AccountAssociatedAddress{}) {
@@ -199,7 +199,7 @@ func TestResourceAccountAssociatedAssetsIntegration(t *testing.T) {
 	}
 	_, err := api.AccountAssociatedAssets(context.TODO(), inputStakeAddr, q)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err)
 	}
 }
 

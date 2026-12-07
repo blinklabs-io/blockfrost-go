@@ -231,7 +231,7 @@ func (c *apiClient) PoolsAll(ctx context.Context) <-chan PoolsResult {
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan PoolsResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -303,7 +303,7 @@ func (c *apiClient) PoolsRetiredAll(ctx context.Context) <-chan PoolsRetiredResu
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan PoolsRetiredResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -376,7 +376,7 @@ func (c *apiClient) PoolsRetiringAll(ctx context.Context) <-chan PoolsRetiringRe
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan PoolsRetiringResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -471,7 +471,7 @@ func (c *apiClient) PoolHistoryAll(ctx context.Context, poolId string) <-chan Po
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan PoolHistoryResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -591,7 +591,7 @@ func (c *apiClient) PoolDelegatorsAll(ctx context.Context, poolId string) <-chan
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan PoolDelegatorsResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -663,7 +663,7 @@ func (c *apiClient) PoolBlocksAll(ctx context.Context, poolId string) <-chan Poo
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan PoolBlocksResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -735,7 +735,7 @@ func (c *apiClient) PoolUpdatesAll(ctx context.Context, poolId string) <-chan Po
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan PoolUpdateResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -801,7 +801,7 @@ func (c *apiClient) PoolsExtendedAll(ctx context.Context) <-chan PoolsExtendedRe
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan PoolsExtendedResult, wg *sync.WaitGroup) {
 			defer wg.Done()

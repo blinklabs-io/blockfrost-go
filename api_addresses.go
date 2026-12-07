@@ -170,7 +170,7 @@ func (c *apiClient) AddressTransactionsAll(ctx context.Context, address string) 
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan AddressTxResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -261,7 +261,7 @@ func (c *apiClient) AddressUTXOsAll(ctx context.Context, address string) <-chan 
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan AddressUTXOResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -331,7 +331,7 @@ func (c *apiClient) AddressUTXOsAssetAll(ctx context.Context, address, asset str
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan AddressUTXOResult, wg *sync.WaitGroup) {
 			defer wg.Done()

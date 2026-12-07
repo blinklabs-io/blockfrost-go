@@ -20,7 +20,7 @@ func TestResourceMetadataTxLabels(t *testing.T) {
 	}
 	got, err := api.MetadataTxLabels(context.TODO(), q)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err)
 	}
 
 	if reflect.DeepEqual(got, []blockfrost.MetadataTxLabel{}) {
@@ -41,7 +41,7 @@ func TestResourceMetadataTxContentInJSON(t *testing.T) {
 	}
 	got, err := api.MetadataTxContentInJSON(context.TODO(), inputLabel, q)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err)
 	}
 	if reflect.DeepEqual(got, []blockfrost.MetadataTxContentInJSON{}) {
 		t.Fatalf("got null %+v", got)
@@ -63,7 +63,7 @@ func TestResourceMetadataTxContentInCBOR(t *testing.T) {
 	}
 	got, err := api.MetadataTxContentInCBOR(context.TODO(), inputLabel, q)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err)
 	}
 	if reflect.DeepEqual(got, []blockfrost.MetadataTxContentInCBOR{}) {
 		t.Fatalf("got null %+v", got)

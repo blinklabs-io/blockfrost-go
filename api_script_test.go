@@ -25,7 +25,7 @@ func TestScriptUnmarshal(t *testing.T) {
 
 }
 
-func testStructGotWant(t *testing.T, fp string, got interface{}, want interface{}) {
+func testStructGotWant(t *testing.T, fp string, got any, want any) {
 	bytes, err := os.ReadFile(fp)
 	if err != nil {
 		t.Fatalf("failed to open json test file %s with err %v", fp, err)

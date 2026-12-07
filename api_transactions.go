@@ -268,7 +268,7 @@ type TransactionPoolRetires struct {
 
 type TransactionMetadata struct {
 	// Content of the metadata
-	JsonMetadata interface{} `json:"json_metadata"`
+	JsonMetadata any `json:"json_metadata"`
 
 	// Metadata label
 	Label string `json:"label"`
@@ -349,7 +349,7 @@ type Value struct {
 	Assets map[string]Quantity `json:"assets,omitempty"`
 }
 
-type TxOutScript interface{}
+type TxOutScript any
 
 type AdditionalUtxoSetTxIn struct {
 	TxID  string `json:"txId"`
@@ -360,7 +360,7 @@ type AdditionalUtxoSetTxOut struct {
 	Address   string       `json:"address"`
 	Value     Value        `json:"value"`
 	DatumHash *string      `json:"datum_hash,omitempty"`
-	Datum     interface{}  `json:"datum,omitempty"` // Could be various types
+	Datum     any          `json:"datum,omitempty"` // Could be various types
 	Script    *TxOutScript `json:"script,omitempty"`
 }
 
@@ -712,14 +712,14 @@ func (c *apiClient) TransactionEvaluateUTXOs(ctx context.Context, cbor []byte, a
 
 	// Convert addition utxo set from custom go data type (array of struct with TxIn, TxOut properties) to
 	// format required by the API endpoint ([[TxIn, TxOut], ...])
-	convertedAdditionalUtxoSet := make([][]interface{}, len(additionalUtxoSet))
+	convertedAdditionalUtxoSet := make([][]any, len(additionalUtxoSet))
 	for i, utxo := range additionalUtxoSet {
-		convertedAdditionalUtxoSet[i] = []interface{}{utxo.TxIn, utxo.TxOut}
+		convertedAdditionalUtxoSet[i] = []any{utxo.TxIn, utxo.TxOut}
 	}
 
 	payload := struct {
-		Cbor              string          `json:"cbor"`
-		AdditionalUtxoSet [][]interface{} `json:"additionalUtxoSet"`
+		Cbor              string  `json:"cbor"`
+		AdditionalUtxoSet [][]any `json:"additionalUtxoSet"`
 	}{
 		Cbor:              string(cbor),
 		AdditionalUtxoSet: convertedAdditionalUtxoSet,
