@@ -15,7 +15,7 @@ type apiClient struct {
 	routines  int
 }
 
-// APIClientOptions contains optios used to initialize an API Client using
+// APIClientOptions contains options used to initialize an API Client using
 // NewAPIClient
 type APIClientOptions struct {
 	// The project_id to use from blockfrost. If not set

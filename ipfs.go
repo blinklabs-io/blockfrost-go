@@ -6,7 +6,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
-	"io/ioutil"
 	"mime/multipart"
 	"net/http"
 	"net/url"
@@ -178,7 +177,7 @@ func (ip *ipfsClient) PinnedObjectsAll(ctx context.Context) <-chan PinnedObjectR
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < ip.routines; i++ {
+	for range ip.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan PinnedObjectResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -329,7 +328,7 @@ func (ip *ipfsClient) Gateway(ctx context.Context, IPFSPath string) (ipo []byte,
 	}
 	defer res.Body.Close()
 
-	byteObj, err := ioutil.ReadAll(res.Body)
+	byteObj, err := io.ReadAll(res.Body)
 	if err != nil {
 		return
 	}

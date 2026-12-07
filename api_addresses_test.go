@@ -6,7 +6,6 @@ import (
 	"encoding/json"
 	"errors"
 	"flag"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 	"strings"
@@ -89,13 +88,13 @@ func WriteGoldenFile(t *testing.T, path string, bytes []byte) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	err = ioutil.WriteFile(path, bytes, 0666)
+	err = os.WriteFile(path, bytes, 0666)
 	if err != nil {
 		t.Fatal(err)
 	}
 }
 
-func ReadOrGenerateGoldenFile(t *testing.T, path string, v interface{}) []byte {
+func ReadOrGenerateGoldenFile(t *testing.T, path string, v any) []byte {
 	t.Helper()
 	b, err := os.ReadFile(path)
 	switch {

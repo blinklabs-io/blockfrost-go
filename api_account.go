@@ -324,7 +324,7 @@ func (c *apiClient) AccountRewardsHistoryAll(ctx context.Context, stakeAddress s
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan AccountRewardHisResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -396,7 +396,7 @@ func (c *apiClient) AccountHistoryAll(ctx context.Context, address string) <-cha
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan AccountHistoryResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -468,7 +468,7 @@ func (c *apiClient) AccountDelegationHistoryAll(ctx context.Context, stakeAddres
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan AccDelegationHistoryResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -540,7 +540,7 @@ func (c *apiClient) AccountRegistrationHistoryAll(ctx context.Context, stakeAddr
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan AccountRegistrationHistoryResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -612,7 +612,7 @@ func (c *apiClient) AccountWithdrawalHistoryAll(ctx context.Context, stakeAddres
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan AccountWithdrawalHistoryResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -684,7 +684,7 @@ func (c *apiClient) AccountMIRHistoryAll(ctx context.Context, stakeAddress strin
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan AccountMIRHistoryResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -755,7 +755,7 @@ func (c *apiClient) AccountAssociatedAddressesAll(ctx context.Context, stakeAddr
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan AccountAssociatedAddressesAll, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -827,7 +827,7 @@ func (c *apiClient) AccountAssociatedAssetsAll(ctx context.Context, stakeAddress
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan AccountAssociatedAssetsAll, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -917,7 +917,7 @@ func (c *apiClient) AccountTransactionsAll(ctx context.Context, stakeAddress str
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan AccountTransactionResult, wg *sync.WaitGroup) {
 			defer wg.Done()

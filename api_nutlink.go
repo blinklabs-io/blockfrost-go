@@ -127,7 +127,7 @@ func (c *apiClient) TickersAll(ctx context.Context, address string) <-chan Ticke
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan TickerResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -199,7 +199,7 @@ func (c *apiClient) TickerRecordsAll(ctx context.Context, ticker string) <-chan 
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan TickerRecordResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -269,7 +269,7 @@ func (c *apiClient) AddressTickerRecordsAll(ctx context.Context, address string,
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan TickerRecordResult, wg *sync.WaitGroup) {
 			defer wg.Done()

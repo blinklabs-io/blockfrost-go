@@ -322,7 +322,7 @@ func (c *apiClient) BlocksAddressesAll(ctx context.Context, hashOrNumber string)
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan BlockAffectedAddressesResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -367,7 +367,7 @@ func (c *apiClient) BlockTransactionsAll(ctx context.Context, hashOrNumber strin
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan BlockTransactionResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -411,7 +411,7 @@ func (c *apiClient) BlockLatestTransactionsAll(ctx context.Context) <-chan Block
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan BlockTransactionResult, wg *sync.WaitGroup) {
 			defer wg.Done()

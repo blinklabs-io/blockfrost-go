@@ -70,7 +70,7 @@ type ScriptRedeemerResult struct {
 }
 
 type ScriptJSON struct {
-	JSON interface{} `json:"json"`
+	JSON any `json:"json"`
 }
 
 type ScriptCBOR struct {
@@ -78,7 +78,7 @@ type ScriptCBOR struct {
 }
 
 type ScriptDatum struct {
-	JSONValue interface{} `json:"json_value"`
+	JSONValue any `json:"json_value"`
 }
 
 type ScriptDatumCBOR struct {
@@ -120,7 +120,7 @@ func (c *apiClient) ScriptsAll(ctx context.Context) <-chan ScriptAllResult {
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan ScriptAllResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -210,7 +210,7 @@ func (c *apiClient) ScriptRedeemersAll(ctx context.Context, address string) <-ch
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan ScriptRedeemerResult, wg *sync.WaitGroup) {
 			defer wg.Done()

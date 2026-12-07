@@ -77,7 +77,7 @@ type EpochParameters struct {
 	Epoch int `json:"epoch"`
 
 	// Seed for extra entropy
-	ExtraEntropy *map[string]interface{} `json:"extra_entropy"`
+	ExtraEntropy *map[string]any `json:"extra_entropy"`
 
 	// The amount of a key registration deposit in Lovelaces
 	KeyDeposit string `json:"key_deposit"`
@@ -132,7 +132,7 @@ type EpochParameters struct {
 	CoinsPerUtxOWord string `json:"coins_per_utxo_word"`
 
 	// Cost models parameters for Plutus Core scripts
-	CostModels *interface{} `json:"cost_models"`
+	CostModels *any `json:"cost_models"`
 
 	// The per word cost of script memory usage
 	PriceMem *float32 `json:"price_mem"`
@@ -162,7 +162,7 @@ type EpochParameters struct {
 	CoinsPerUTxOSize *string `json:"coins_per_utxo_size"`
 
 	// Cost models parameters for Plutus Core scripts in raw list form
-	CostModelsRaw map[string]interface{} `json:"cost_models_raw"`
+	CostModelsRaw map[string]any `json:"cost_models_raw"`
 
 	// Conway era governance parameters
 	PvtMotionNoConfidence      *float64 `json:"pvt_motion_no_confidence"`
@@ -310,7 +310,7 @@ func (c *apiClient) EpochNextAll(ctx context.Context, epochNumber int) <-chan Ep
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan EpochResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -381,7 +381,7 @@ func (c *apiClient) EpochPreviousAll(ctx context.Context, epochNumber int) <-cha
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan EpochResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -452,7 +452,7 @@ func (c *apiClient) EpochStakeDistributionAll(ctx context.Context, epochNumber i
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan EpochStakeResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -523,7 +523,7 @@ func (c *apiClient) EpochStakeDistributionByPoolAll(ctx context.Context, epochNu
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan EpochStakeByPoolResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -594,7 +594,7 @@ func (c *apiClient) EpochBlockDistributionAll(ctx context.Context, epochNumber i
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan BlockDistributionResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -665,7 +665,7 @@ func (c *apiClient) EpochBlockDistributionByPoolAll(ctx context.Context, epochNu
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan BlockDistributionResult, wg *sync.WaitGroup) {
 			defer wg.Done()

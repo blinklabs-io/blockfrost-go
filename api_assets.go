@@ -51,7 +51,7 @@ type Asset struct {
 	MintOrBurnCount int `json:"mint_or_burn_count"`
 
 	// On-chain metadata which SHOULD adhere to the valid standards, based on which we perform the look up and display the asset (best effort)
-	OnchainMetadata *interface{} `json:"onchain_metadata"`
+	OnchainMetadata *any `json:"onchain_metadata"`
 	// Enum: "CIP25v1" "CIP25v2" "CIP68v1"
 	// If on-chain metadata passes validation, we display the standard under which it is valid
 	OnchainMetadataStandard *string `json:"onchain_metadata_standard"`
@@ -165,7 +165,7 @@ func (c *apiClient) AssetsAll(ctx context.Context) <-chan AssetByPolicyResult {
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan AssetByPolicyResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -311,7 +311,7 @@ func (c *apiClient) AssetAddressesAll(ctx context.Context, asset string) <-chan 
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan AssetAddressesAll, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -382,7 +382,7 @@ func (c *apiClient) AssetHistoryAll(ctx context.Context, asset string) <-chan As
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan AssetHistoryResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -426,7 +426,7 @@ func (c *apiClient) AssetTransactionsAll(ctx context.Context, asset string) <-ch
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan AssetTransactionResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -470,7 +470,7 @@ func (c *apiClient) AssetsByPolicyAll(ctx context.Context, policyId string) <-ch
 
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < c.routines; i++ {
+	for range c.routines {
 		wg.Add(1)
 		go func(jobs chan methodOptions, ch chan AssetByPolicyResult, wg *sync.WaitGroup) {
 			defer wg.Done()
@@ -515,13 +515,13 @@ type AssetUTXO struct {
 		Unit     string `json:"unit"`
 		Quantity string `json:"quantity"`
 	} `json:"amount"`
-	Block               string      `json:"block"`
-	DataHash            *string     `json:"data_hash"`
-	InlineDatum         *string     `json:"inline_datum"`
-	BlockHeight         int         `json:"block_height"`
-	BlockTime           int         `json:"block_time"`
-	InlineDatumJSON     interface{} `json:"inline_datum_json"`
-	ReferenceScriptHash *string     `json:"reference_script_hash"`
+	Block               string  `json:"block"`
+	DataHash            *string `json:"data_hash"`
+	InlineDatum         *string `json:"inline_datum"`
+	BlockHeight         int     `json:"block_height"`
+	BlockTime           int     `json:"block_time"`
+	InlineDatumJSON     any     `json:"inline_datum_json"`
+	ReferenceScriptHash *string `json:"reference_script_hash"`
 }
 
 // AssetUTXOs returns a paginated list of unspent outputs containing the asset.
